@@ -3,26 +3,31 @@
   <head>
     <!-- Basic Meta -->
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    
-    <!-- Primary SEO Metadata -->
-    <title>InHydro | Smart IoT Hydroponics Monitoring & Automated Dosing</title>
-    <meta name="title" content="InHydro | Smart IoT Hydroponics Monitoring & Automated Dosing" />
-    <meta name="description" content="InHydro is a professional, enterprise-grade IoT platform for hydroponics and precision agriculture. Monitor pH, EC, soil moisture, and temperature in real-time, configure remote dosing, and automate irrigation schedules." />
-    <meta name="keywords" content="InHydro, Hydroponics IoT, Smart Farming, Precision Agriculture, Soil Monitor, Automated Dosing, pH Control, EC Control, Raspberry Pi IoT, Smart Irrigation, Greenhouse Automation, ThingSpeak Telemetry, HiveMQ MQTT" />
-    <meta name="author" content="InHydro Team" />
-    <meta name="robots" content="index, follow" />
-    <link rel="canonical" href="https://inhydro.example.com/" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="color-scheme" content="dark" />
 
-    <!-- Performance Optimization: Preconnect & DNS-Prefetch to External APIs and Fonts -->
+    <!-- Primary SEO Metadata -->
+    <title>InHydro | Smart IoT Hydroponics, Polyhouse &amp; Cold Storage Platform</title>
+    <meta name="title" content="InHydro | Smart IoT Hydroponics, Polyhouse &amp; Cold Storage Platform" />
+    <meta
+      name="description"
+      content="InHydro is an enterprise IoT platform for precision agriculture, hydroponics, polyhouse automation, and cold storage monitoring. Track pH, EC, moisture, temperature, CO2, and PAR/DLI in real time via WebSockets and MQTT."
+    />
+    <meta
+      name="keywords"
+      content="InHydro, Hydroponics IoT, Precision Agriculture, Polyhouse Automation, Cold Storage Monitoring, Fertigation Controller, pH Control, EC Control, MQTT Telemetry, WebSocket Live Monitoring, Smart Irrigation"
+    />
+    <meta name="author" content="InHydro" />
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href="https://inhydro.net/" />
+
+    <!-- Performance Optimization: Preconnect & DNS-Prefetch to Active API & Font Origins -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link rel="preconnect" href="https://api.thingspeak.com" />
-    <link rel="preconnect" href="https://iot-device-inhydro-backend.onrender.com" crossorigin />
+    <link rel="preconnect" href="https://api.inhydro.net" crossorigin />
     <link rel="dns-prefetch" href="https://fonts.googleapis.com" />
     <link rel="dns-prefetch" href="https://fonts.gstatic.com" />
-    <link rel="dns-prefetch" href="https://api.thingspeak.com" />
-    <link rel="dns-prefetch" href="https://iot-device-inhydro-backend.onrender.com" />
+    <link rel="dns-prefetch" href="https://api.inhydro.net" />
 
     <!-- PWA & Mobile Optimization -->
     <meta name="theme-color" content="#0f172a" />
@@ -34,61 +39,63 @@
 
     <!-- Favicon & Touch Icons -->
     <link rel="icon" type="image/x-icon" href="/favicon.ico" />
-    <link rel="icon" type="image/webp" sizes="512x512" href="/logo.webp" />
-    <link rel="icon" type="image/jpeg" sizes="512x512" href="/logo.jpg" />
-    <link rel="apple-touch-icon" href="/logo.webp" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png" />
+    <link rel="icon" type="image/png" sizes="512x512" href="/icon-512.png" />
+    <link rel="icon" type="image/webp" sizes="512x512" href="/logo.jpg" />
+    <link rel="apple-touch-icon" sizes="192x192" href="/icon-192.png" />
 
-    <!-- Open Graph / Facebook Meta (Social Media Previews) -->
+    <!-- Open Graph / Social Previews -->
     <meta property="og:type" content="website" />
-    <meta property="og:url" content="https://inhydro.example.com/" />
-    <meta property="og:title" content="InHydro | Smart IoT Hydroponics Monitoring & Automated Dosing" />
-    <meta property="og:description" content="Empower your precision agriculture with InHydro. Live dashboard for real-time monitoring of pH, EC, soil parameters, automatic dosing controls, and remote configuration via MQTT." />
-    <meta property="og:image" content="https://inhydro.example.com/logo.webp" />
+    <meta property="og:url" content="https://inhydro.net/" />
+    <meta property="og:title" content="InHydro | Smart IoT Hydroponics, Polyhouse &amp; Cold Storage Platform" />
+    <meta
+      property="og:description"
+      content="Real-time telemetry, automated dosing, cyclic irrigation, polyhouse zone control, and cold storage monitoring powered by private MQTT, WebSockets, and SSE."
+    />
+    <meta property="og:image" content="https://inhydro.net/icon-512.png" />
     <meta property="og:site_name" content="InHydro" />
     <meta property="og:locale" content="en_US" />
 
-    <!-- Twitter Card Meta (X Previews) -->
+    <!-- Twitter Card Meta -->
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:url" content="https://inhydro.example.com/" />
-    <meta name="twitter:title" content="InHydro | Smart IoT Hydroponics Monitoring & Automated Dosing" />
-    <meta name="twitter:description" content="Empower your precision agriculture with InHydro. Live dashboard for real-time monitoring of pH, EC, soil parameters, automatic dosing controls, and remote configuration via MQTT." />
-    <meta name="twitter:image" content="https://inhydro.example.com/logo.webp" />
+    <meta name="twitter:url" content="https://inhydro.net/" />
+    <meta name="twitter:title" content="InHydro | Smart IoT Hydroponics, Polyhouse &amp; Cold Storage Platform" />
+    <meta
+      name="twitter:description"
+      content="Real-time telemetry, automated dosing, cyclic irrigation, polyhouse zone control, and cold storage monitoring powered by private MQTT, WebSockets, and SSE."
+    />
+    <meta name="twitter:image" content="https://inhydro.net/icon-512.png" />
 
     <!-- Fonts -->
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
 
-    <!-- Schema.org JSON-LD Structured Data (Rich Snippets) -->
+    <!-- Schema.org JSON-LD Structured Data -->
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
         "@type": "WebApplication",
         "name": "InHydro",
-        "alternateName": "InHydro IoT Hydroponics System",
-        "description": "An advanced, enterprise-grade IoT platform designed for precision agriculture and hydroponics. Features real-time soil parameter tracking (pH, EC, moisture, temperature), automatic dosing controls, telemetry visualization, and scheduling.",
-        "url": "https://inhydro.example.com",
-        "applicationCategory": "BusinessApplication, DeveloperApplication, AgriculturalTechnology",
-        "operatingSystem": "All (Web-based with Raspberry Pi edge Integration)",
+        "alternateName": "InHydro IoT Platform",
+        "description": "Enterprise IoT platform for hydroponics, fertigation, polyhouse automation, cold storage rooms, and multi-sensor precision agriculture with real-time WebSocket, SSE, and MQTT telemetry.",
+        "url": "https://inhydro.net",
+        "applicationCategory": "BusinessApplication, AgriculturalTechnology",
+        "operatingSystem": "All (Web-based with Raspberry Pi / Modbus edge controllers)",
         "browserRequirements": "Requires JavaScript and HTML5",
-        "image": "https://inhydro.example.com/logo.webp",
+        "image": "https://inhydro.net/icon-512.png",
         "author": {
           "@type": "Organization",
-          "name": "InHydro Team",
-          "url": "https://inhydro.example.com"
-        },
-        "offers": {
-          "@type": "Offer",
-          "price": "0.00",
-          "priceCurrency": "USD"
+          "name": "InHydro",
+          "url": "https://inhydro.net"
         },
         "featureList": [
-          "Real-time sensor monitoring (pH, EC, Soil Moisture, Temperature)",
-          "Automated EC dosing with precision relays",
-          "Automated pH correction",
-          "Configurable cyclic irrigation timers",
-          "ThingSpeak cloud telemetry and Recharts analytics",
-          "HiveMQ MQTT remote setpoint sync and connection status",
-          "Role-based user management (Admin, Manager, Operator, Viewer)",
-          "Responsive design with Dark Mode UI"
+          "Real-time live monitoring via WebSockets (/ws/telemetry), SSE, and private MQTT",
+          "Device-specific dashboards for Office Control, InHydro Controller, ITC Polyhouse, Cold Storage, Fertigation, Banaras, Almora, Monit, RP4IoT, Awasthi Farm, and Reetika Farm",
+          "Automated EC/pH dosing, cyclic irrigation timers, and remote setpoint synchronization",
+          "Historical analytics charts and CSV data export with peak-preserving downsampling",
+          "Role-based access control (SuperAdmin, Admin, User)"
         ]
       }
     </script>

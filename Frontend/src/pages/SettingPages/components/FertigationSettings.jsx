@@ -526,7 +526,7 @@ export default function FertigationSettings() {
 
   return (
     <div className="min-h-screen bg-slate-900 text-slate-100 p-3 sm:p-5 md:p-6 lg:p-8">
-      {/* â”€â”€ TOP HEADER BAR â”€â”€ */}
+      {/* ── TOP HEADER BAR ── */}
       <div className="max-w-6xl mx-auto mb-5 sm:mb-6">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-slate-800">
           <div>
@@ -612,7 +612,7 @@ export default function FertigationSettings() {
         )}
       </div>
 
-      {/* â”€â”€ TOP MODULE TABS (Matching 4 Controller Pages) â”€â”€ */}
+      {/* ── TOP MODULE TABS (Matching 4 Controller Pages) ── */}
       <div className="max-w-6xl mx-auto mb-6">
         <div className="grid grid-cols-2 md:grid-cols-4 gap-2 p-1.5 rounded-2xl border border-slate-800 bg-slate-850/80 backdrop-blur">
           <button
@@ -669,7 +669,7 @@ export default function FertigationSettings() {
         </div>
       </div>
 
-      {/* â”€â”€ TAB 1: CROP SETTINGS & TIMERS (EXACT MATCH OF USER'S PHOTO / SCREEN 5) â”€â”€ */}
+      {/* ── TAB 1: CROP SETTINGS & TIMERS (EXACT MATCH OF USER'S PHOTO / SCREEN 5) ── */}
       {activeTab === 'settings' && (
         <div className="max-w-6xl mx-auto space-y-6">
           {/* Top Selector Bar: Select Crop & Target Zone / Room */}
@@ -937,7 +937,7 @@ export default function FertigationSettings() {
         </div>
       )}
 
-      {/* â”€â”€ TAB 2: LIVE MONITORING (SCREEN 2) â”€â”€ */}
+      {/* ── TAB 2: LIVE MONITORING (SCREEN 2) ── */}
       {activeTab === 'monitoring' && (
         <div className="max-w-6xl mx-auto space-y-6">
           {/* Top 3 Live Sensory Cards */}
@@ -974,7 +974,7 @@ export default function FertigationSettings() {
                 Water Temperature
               </div>
               <div className="text-3xl md:text-4xl font-extrabold text-white tracking-tight my-2">
-                {liveTemp !== '--' ? `${liveTemp} Â°C` : '--'}
+                {liveTemp !== '--' ? `${liveTemp} °C` : '--'}
               </div>
               <div className="text-xs text-slate-400 font-medium">
                 Solution Manifold
@@ -1057,7 +1057,7 @@ export default function FertigationSettings() {
         </div>
       )}
 
-      {/* â”€â”€ TAB 3: FERTIGATION ENGINE (SCREEN 3) â”€â”€ */}
+      {/* ── TAB 3: FERTIGATION ENGINE (SCREEN 3) ── */}
       {activeTab === 'fertigation' && (
         <div className="max-w-6xl mx-auto space-y-6">
           {/* Active Target Header Card */}
@@ -1175,7 +1175,7 @@ export default function FertigationSettings() {
         </div>
       )}
 
-      {/* â”€â”€ TAB 4: FIELD CYCLIC IRRIGATION (SCREEN 4) â”€â”€ */}
+      {/* ── TAB 4: FIELD CYCLIC IRRIGATION (SCREEN 4) ── */}
       {activeTab === 'irrigation' && (
         <div className="max-w-6xl mx-auto space-y-6">
           <div className="rounded-2xl border border-slate-700/60 bg-slate-800/40 p-4 sm:p-5 shadow-lg">
@@ -1190,7 +1190,7 @@ export default function FertigationSettings() {
                   onClick={() => sendCommand('stop_all_irrigation')}
                   className="px-3.5 py-1.5 rounded-xl bg-red-600/90 hover:bg-red-500 text-white text-xs font-bold transition shadow-sm"
                 >
-                  â¹ Stop All Irrigation
+                  ⏹ Stop All Irrigation
                 </button>
               </div>
             </div>
@@ -1393,7 +1393,7 @@ export default function FertigationSettings() {
         </div>
       )}
 
-      {/* â”€â”€ PERSISTENT BOTTOM NAVIGATION DOCK (MATCHING THE MACHINE IN USER'S PHOTO) â”€â”€ */}
+      {/* ── PERSISTENT BOTTOM NAVIGATION DOCK (MATCHING THE MACHINE IN USER'S PHOTO) ── */}
       <div className="max-w-6xl mx-auto mt-8 pt-4 border-t border-slate-800 flex flex-wrap items-center justify-between gap-3">
         <button
           type="button"

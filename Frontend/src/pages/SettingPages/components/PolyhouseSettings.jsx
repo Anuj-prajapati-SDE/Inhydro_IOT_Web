@@ -393,7 +393,7 @@ export default function PolyhouseSettings() {
 
   return (
     <div className="space-y-6 pb-12 font-sans">
-      {/* â”€â”€ Top Header & Global Status â”€â”€ */}
+      {/* ── Top Header & Global Status ── */}
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-slate-700/60 pb-5">
         <div className="flex items-center gap-3">
           <button
@@ -412,7 +412,7 @@ export default function PolyhouseSettings() {
               </span>
             </div>
             <p className="text-xs text-slate-400 mt-0.5">
-              Target: <span className="text-sky-400 font-mono font-medium">{selectedDevice?.name || 'ITC Polyhouse'}</span> ({selectedDeviceRoot}) â€¢ 6-Zone Climate, Hydraulic Arbitration & Misting
+              Target: <span className="text-sky-400 font-mono font-medium">{selectedDevice?.name || 'ITC Polyhouse'}</span> ({selectedDeviceRoot}) • 6-Zone Climate, Hydraulic Arbitration & Misting
             </p>
           </div>
         </div>
@@ -444,7 +444,7 @@ export default function PolyhouseSettings() {
         </div>
       </div>
 
-      {/* â”€â”€ Notification Banner / Status Feedback â”€â”€ */}
+      {/* ── Notification Banner / Status Feedback ── */}
       {statusMessage && (
         <motion.div
           initial={{ opacity: 0, y: -10 }}
@@ -461,11 +461,11 @@ export default function PolyhouseSettings() {
             {saveStatus === 'saving' && <RefreshCw className="h-4 w-4 animate-spin text-sky-400" />}
             <span>{statusMessage}</span>
           </div>
-          <button onClick={() => setStatusMessage('')} className="text-slate-400 hover:text-white">âœ•</button>
+          <button onClick={() => setStatusMessage('')} className="text-slate-400 hover:text-white">✕</button>
         </motion.div>
       )}
 
-      {/* â”€â”€ Active Warnings Pill Banner â”€â”€ */}
+      {/* ── Active Warnings Pill Banner ── */}
       {activeWarnings.length > 0 && (
         <div className="rounded-xl border border-amber-500/30 bg-amber-500/10 p-3">
           <div className="flex items-center gap-2 text-amber-300 text-xs font-semibold mb-1">
@@ -482,7 +482,7 @@ export default function PolyhouseSettings() {
         </div>
       )}
 
-      {/* â”€â”€ System Overview Cards (Master Pump, Buzzer, Arbitration) â”€â”€ */}
+      {/* ── System Overview Cards (Master Pump, Buzzer, Arbitration) ── */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
         <div className="rounded-xl border border-slate-700/60 bg-slate-800/50 p-3.5">
           <div className="flex items-center justify-between text-xs text-slate-400 mb-1">
@@ -551,7 +551,7 @@ export default function PolyhouseSettings() {
         </div>
       </div>
 
-      {/* â”€â”€ Polyhouse 6-Zone Selector Tabs â”€â”€ */}
+      {/* ── Polyhouse 6-Zone Selector Tabs ── */}
       <div className="flex border-b border-slate-700/60 overflow-x-auto gap-2 pb-1 scrollbar-none">
         {ALL_POLYHOUSES.map((phKey) => {
           const isSelected = activePh === phKey;
@@ -573,7 +573,7 @@ export default function PolyhouseSettings() {
                 isPaused ? 'bg-amber-400' :
                 tele.status === 'OK' ? 'bg-emerald-400' : 'bg-slate-500'
               }`} />
-              <span>{phKey} â€¢ {phName}</span>
+              <span>{phKey} • {phName}</span>
               {phKey === 'PH-06' && <span className="rounded bg-sky-500/20 text-sky-300 px-1.5 py-0.2 text-[10px]">MONITOR</span>}
               {isPaused && <span className="rounded bg-rose-500/20 text-rose-300 px-1 py-0.2 text-[9px]">STOPPED</span>}
             </button>
@@ -581,7 +581,7 @@ export default function PolyhouseSettings() {
         })}
       </div>
 
-      {/* â”€â”€ Selected Zone Detail & Configuration Layout â”€â”€ */}
+      {/* ── Selected Zone Detail & Configuration Layout ── */}
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
         {/* Left Column: Live Telemetry & Relays (Screen 02 Style) */}
         <div className="space-y-4">
@@ -610,10 +610,10 @@ export default function PolyhouseSettings() {
                   <Thermometer className="h-3.5 w-3.5 text-orange-400" /> Temperature
                 </span>
                 <p className="text-lg font-bold text-white mt-1">
-                  {activePhTelemetry.temp !== undefined && activePhTelemetry.temp !== null ? `${activePhTelemetry.temp}Â°C` : '--'}
+                  {activePhTelemetry.temp !== undefined && activePhTelemetry.temp !== null ? `${activePhTelemetry.temp}°C` : '--'}
                 </p>
                 <span className="text-[10px] text-slate-500">
-                  Target: {activePhSetpoints.temp_target || activePhSetpoints.temp_high_limit || '--'}Â°C
+                  Target: {activePhSetpoints.temp_target || activePhSetpoints.temp_high_limit || '--'}°C
                 </span>
               </div>
 
@@ -633,7 +633,7 @@ export default function PolyhouseSettings() {
                 <>
                   <div className="rounded-xl border border-slate-700/50 bg-slate-900/60 p-3">
                     <span className="flex items-center gap-1.5 text-xs text-slate-400">
-                      <Activity className="h-3.5 w-3.5 text-purple-400" /> COâ‚‚ Level
+                      <Activity className="h-3.5 w-3.5 text-purple-400" /> CO₂ Level
                     </span>
                     <p className="text-base font-bold text-white mt-1">
                       {activePhTelemetry.co2 !== undefined && activePhTelemetry.co2 !== null ? `${activePhTelemetry.co2} ppm` : '--'}
@@ -645,10 +645,10 @@ export default function PolyhouseSettings() {
                       <Sun className="h-3.5 w-3.5 text-amber-400" /> PAR / PPFD
                     </span>
                     <p className="text-base font-bold text-white mt-1">
-                      {activePhTelemetry.par !== undefined && activePhTelemetry.par !== null ? `${activePhTelemetry.par} Âµmol` : '--'}
+                      {activePhTelemetry.par !== undefined && activePhTelemetry.par !== null ? `${activePhTelemetry.par} µmol` : '--'}
                     </p>
                     <span className="text-[10px] text-emerald-400 font-mono">
-                      DLI: {activePhTelemetry.dli !== undefined ? Number(activePhTelemetry.dli).toFixed(2) : '0.00'} mol/mÂ²/d
+                      DLI: {activePhTelemetry.dli !== undefined ? Number(activePhTelemetry.dli).toFixed(2) : '0.00'} mol/m²/d
                     </span>
                   </div>
                 </>
@@ -757,7 +757,7 @@ export default function PolyhouseSettings() {
             {activePh === 'PH-06' ? (
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div className="space-y-1">
-                  <label className="text-xs font-medium text-slate-400">High Temp Limit Max (Â°C)</label>
+                  <label className="text-xs font-medium text-slate-400">High Temp Limit Max (°C)</label>
                   <input
                     type="number"
                     step="0.1"
@@ -767,7 +767,7 @@ export default function PolyhouseSettings() {
                   />
                 </div>
                 <div className="space-y-1">
-                  <label className="text-xs font-medium text-slate-400">Low Temp Limit Min (Â°C)</label>
+                  <label className="text-xs font-medium text-slate-400">Low Temp Limit Min (°C)</label>
                   <input
                     type="number"
                     step="0.1"
@@ -800,7 +800,7 @@ export default function PolyhouseSettings() {
             ) : (
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
                 <div className="space-y-1">
-                  <label className="text-xs font-medium text-slate-400">Temp Min (Â°C)</label>
+                  <label className="text-xs font-medium text-slate-400">Temp Min (°C)</label>
                   <input
                     type="number"
                     step="0.1"
@@ -810,7 +810,7 @@ export default function PolyhouseSettings() {
                   />
                 </div>
                 <div className="space-y-1">
-                  <label className="text-xs font-medium text-slate-400">Temp Target (Â°C)</label>
+                  <label className="text-xs font-medium text-slate-400">Temp Target (°C)</label>
                   <input
                     type="number"
                     step="0.1"
@@ -820,7 +820,7 @@ export default function PolyhouseSettings() {
                   />
                 </div>
                 <div className="space-y-1">
-                  <label className="text-xs font-medium text-slate-400">Temp Max (Â°C)</label>
+                  <label className="text-xs font-medium text-slate-400">Temp Max (°C)</label>
                   <input
                     type="number"
                     step="0.1"
@@ -1061,7 +1061,7 @@ export default function PolyhouseSettings() {
         </div>
       </div>
 
-      {/* â”€â”€ Modal: Master Hydraulic & System Settings â”€â”€ */}
+      {/* ── Modal: Master Hydraulic & System Settings ── */}
       {showConfigModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 backdrop-blur-sm p-4">
           <motion.div
@@ -1078,7 +1078,7 @@ export default function PolyhouseSettings() {
                 onClick={() => setShowConfigModal(false)}
                 className="text-slate-400 hover:text-white"
               >
-                âœ•
+                ✕
               </button>
             </div>
 
@@ -1165,7 +1165,7 @@ export default function PolyhouseSettings() {
 
                 <div className="grid grid-cols-2 gap-3 pt-2">
                   <div>
-                    <label className="text-slate-400 block mb-1">Temp Alarm Offset (Â±Â°C)</label>
+                    <label className="text-slate-400 block mb-1">Temp Alarm Offset (±°C)</label>
                     <input
                       type="number"
                       step="0.5"
@@ -1175,7 +1175,7 @@ export default function PolyhouseSettings() {
                     />
                   </div>
                   <div>
-                    <label className="text-slate-400 block mb-1">Humidity Alarm Offset (Â±%)</label>
+                    <label className="text-slate-400 block mb-1">Humidity Alarm Offset (±%)</label>
                     <input
                       type="number"
                       step="0.5"

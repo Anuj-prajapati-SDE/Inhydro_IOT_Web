@@ -147,8 +147,8 @@ const DayNightTimerCard = ({ prefix, label, data, onChange, isAC = false, isHumi
           <InputRow data={data} onChange={onChange} label="OFF Duration (Min)" objKey={`${prefix} D_OFF Min`} />
           {isAC && (
             <>
-              <InputRow data={data} onChange={onChange} label="Day Temp Max (Â°C)" objKey={`${prefix} D_T Max`} />
-              <InputRow data={data} onChange={onChange} label="Day Temp Min (Â°C)" objKey={`${prefix} D_T Min`} />
+              <InputRow data={data} onChange={onChange} label="Day Temp Max (°C)" objKey={`${prefix} D_T Max`} />
+              <InputRow data={data} onChange={onChange} label="Day Temp Min (°C)" objKey={`${prefix} D_T Min`} />
             </>
           )}
           {isHumi && (
@@ -169,8 +169,8 @@ const DayNightTimerCard = ({ prefix, label, data, onChange, isAC = false, isHumi
           <InputRow data={data} onChange={onChange} label="OFF Duration (Min)" objKey={`${prefix} N_OFF Min`} />
           {isAC && (
             <>
-              <InputRow data={data} onChange={onChange} label="Night Temp Max (Â°C)" objKey={`${prefix} N_T Max`} />
-              <InputRow data={data} onChange={onChange} label="Night Temp Min (Â°C)" objKey={`${prefix} N_T Min`} />
+              <InputRow data={data} onChange={onChange} label="Night Temp Max (°C)" objKey={`${prefix} N_T Max`} />
+              <InputRow data={data} onChange={onChange} label="Night Temp Min (°C)" objKey={`${prefix} N_T Min`} />
             </>
           )}
           {isHumi && (
@@ -739,10 +739,10 @@ const OfficeControlSettings = () => {
               <InputRow data={currentSetpoints} onChange={(k, v) => handleChange(activeRoom, k, v)} label="EC Maximum (mS/cm)" objKey="EC MAX" />
               <InputRow data={currentSetpoints} onChange={(k, v) => handleChange(activeRoom, k, v)} label="pH Low Limit" objKey="PH LOW" />
               <InputRow data={currentSetpoints} onChange={(k, v) => handleChange(activeRoom, k, v)} label="pH High Limit" objKey="PH HIGH" />
-              <InputRow data={currentSetpoints} onChange={(k, v) => handleChange(activeRoom, k, v)} label="Day Temp Min (Â°C)" objKey="DT Min" />
-              <InputRow data={currentSetpoints} onChange={(k, v) => handleChange(activeRoom, k, v)} label="Day Temp Max (Â°C)" objKey="D T Max" />
-              <InputRow data={currentSetpoints} onChange={(k, v) => handleChange(activeRoom, k, v)} label="Night Temp Min (Â°C)" objKey="N T Min" />
-              <InputRow data={currentSetpoints} onChange={(k, v) => handleChange(activeRoom, k, v)} label="Night Temp Max (Â°C)" objKey="N T Max" />
+              <InputRow data={currentSetpoints} onChange={(k, v) => handleChange(activeRoom, k, v)} label="Day Temp Min (°C)" objKey="DT Min" />
+              <InputRow data={currentSetpoints} onChange={(k, v) => handleChange(activeRoom, k, v)} label="Day Temp Max (°C)" objKey="D T Max" />
+              <InputRow data={currentSetpoints} onChange={(k, v) => handleChange(activeRoom, k, v)} label="Night Temp Min (°C)" objKey="N T Min" />
+              <InputRow data={currentSetpoints} onChange={(k, v) => handleChange(activeRoom, k, v)} label="Night Temp Max (°C)" objKey="N T Max" />
               <InputRow data={currentSetpoints} onChange={(k, v) => handleChange(activeRoom, k, v)} label="Room Humidity Min (%)" objKey="H Min" />
               <InputRow data={currentSetpoints} onChange={(k, v) => handleChange(activeRoom, k, v)} label="Room Humidity Max (%)" objKey="H Max" />
             </div>

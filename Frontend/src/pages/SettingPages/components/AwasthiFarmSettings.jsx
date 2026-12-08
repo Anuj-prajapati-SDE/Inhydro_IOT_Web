@@ -605,10 +605,10 @@ export default function AwasthiFarmSettings({ isEmbedded = false, defaultDeviceI
 
   // Helper getters
   const roomTempDisplay = (liveSensors.temp != null && !isNaN(liveSensors.temp))
-    ? `${Number(liveSensors.temp).toFixed(1)} Â°C`
+    ? `${Number(liveSensors.temp).toFixed(1)} °C`
     : (telemetry?.sensor_data?.temp != null && !isNaN(telemetry.sensor_data.temp)
-      ? `${Number(telemetry.sensor_data.temp).toFixed(1)} Â°C`
-      : '-- Â°C');
+      ? `${Number(telemetry.sensor_data.temp).toFixed(1)} °C`
+      : '-- °C');
 
   const roomHumiDisplay = (liveSensors.humi != null && !isNaN(liveSensors.humi))
     ? `${Number(liveSensors.humi).toFixed(1)} %`
@@ -682,8 +682,8 @@ export default function AwasthiFarmSettings({ isEmbedded = false, defaultDeviceI
               </div>
 
               <p className="text-xs text-slate-400 mt-1">
-                7-Channel Solenoid & Pump Sequencing â€¢ Automated Cyclic Timers & Climate Control
-                {lastSeen && <span className="hidden sm:inline"> â€¢ Active {new Date(lastSeen).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' })}</span>}
+                7-Channel Solenoid & Pump Sequencing • Automated Cyclic Timers & Climate Control
+                {lastSeen && <span className="hidden sm:inline"> • Active {new Date(lastSeen).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' })}</span>}
               </p>
             </div>
           </div>
@@ -776,7 +776,7 @@ export default function AwasthiFarmSettings({ isEmbedded = false, defaultDeviceI
           </button>
         ))}
       </div>
-      {/* â”€â”€ TAB 1: OVERVIEW & 7-CHANNEL RELAYS â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */}
+      {/* TAB 1: OVERVIEW & 7-CHANNEL RELAYS*/}
       {activeTab === 'overview' && (
         <div className="space-y-4">
           {/* Live Sensor Cards */}
@@ -795,7 +795,7 @@ export default function AwasthiFarmSettings({ isEmbedded = false, defaultDeviceI
                 </div>
               </div>
               <p className="text-[11px] text-slate-500 mt-2 font-mono">
-                Target: {climateSetpoints['ACF Temp Min']} â€“ {climateSetpoints['ACF Temp Max']} Â°C
+                Target: {climateSetpoints['ACF Temp Min']} – {climateSetpoints['ACF Temp Max']} °C
               </p>
             </div>
 
@@ -813,7 +813,7 @@ export default function AwasthiFarmSettings({ isEmbedded = false, defaultDeviceI
                 </div>
               </div>
               <p className="text-[11px] text-slate-500 mt-2 font-mono">
-                Day Band: {climateSetpoints['HUMI D_Min']} â€“ {climateSetpoints['HUMI D_Max']} %
+                Day Band: {climateSetpoints['HUMI D_Min']} – {climateSetpoints['HUMI D_Max']} %
               </p>
             </div>
 
@@ -931,7 +931,7 @@ export default function AwasthiFarmSettings({ isEmbedded = false, defaultDeviceI
         </div>
       )}
 
-      {/* â”€â”€ TAB 2: MANUAL CONTROLS & OVERRIDES â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */}
+      {/* TAB 2: MANUAL CONTROLS & OVERRIDES */}
       {activeTab === 'actuators' && (
         <div className="space-y-4">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -1015,7 +1015,7 @@ export default function AwasthiFarmSettings({ isEmbedded = false, defaultDeviceI
                   </div>
                   <div>
                     <h3 className="text-sm font-semibold text-white">Fogger Misting Override</h3>
-                    <p className="text-[11px] text-slate-400">Ch 3 â€¢ High pressure misting valve</p>
+                    <p className="text-[11px] text-slate-400">Ch 3 • High pressure misting valve</p>
                   </div>
                 </div>
                 <span className={`px-2 py-0.5 rounded text-[11px] font-semibold ${
@@ -1058,7 +1058,7 @@ export default function AwasthiFarmSettings({ isEmbedded = false, defaultDeviceI
                   </div>
                   <div>
                     <h3 className="text-sm font-semibold text-white">ACF Circulation Fan Override</h3>
-                    <p className="text-[11px] text-slate-400">Ch 5 â€¢ Polyhouse air circulation</p>
+                    <p className="text-[11px] text-slate-400">Ch 5 • Polyhouse air circulation</p>
                   </div>
                 </div>
                 <span className={`px-2 py-0.5 rounded text-[11px] font-semibold ${
@@ -1095,7 +1095,7 @@ export default function AwasthiFarmSettings({ isEmbedded = false, defaultDeviceI
         </div>
       )}
 
-      {/* â”€â”€ TAB 3: CYCLIC TIMERS â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */}
+      {/* TAB 3: CYCLIC TIMERS */}
       {activeTab === 'cyclic' && (
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           {/* Fertigation Cyclic Timer */}
@@ -1290,7 +1290,7 @@ export default function AwasthiFarmSettings({ isEmbedded = false, defaultDeviceI
         </div>
       )}
 
-      {/* â”€â”€ TAB 4: CLIMATE SETPOINTS & AUTOMATION â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */}
+      {/*  TAB 4: CLIMATE SETPOINTS & AUTOMATION  */}
       {activeTab === 'climate' && (
         <div className="space-y-4">
           {/* Dual Trigger Mode Selector */}
@@ -1461,7 +1461,7 @@ export default function AwasthiFarmSettings({ isEmbedded = false, defaultDeviceI
             </div>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
               <div>
-                <label className="text-xs font-medium text-slate-400 block mb-1">ACF Temp Min (Â°C - Turns Fan OFF)</label>
+                <label className="text-xs font-medium text-slate-400 block mb-1">ACF Temp Min (°C - Turns Fan OFF)</label>
                 <input
                   type="number"
                   step="0.5"
@@ -1474,7 +1474,7 @@ export default function AwasthiFarmSettings({ isEmbedded = false, defaultDeviceI
                 />
               </div>
               <div>
-                <label className="text-xs font-medium text-slate-400 block mb-1">ACF Temp Max (Â°C - Turns Fan ON)</label>
+                <label className="text-xs font-medium text-slate-400 block mb-1">ACF Temp Max (°C - Turns Fan ON)</label>
                 <input
                   type="number"
                   step="0.5"
@@ -1498,7 +1498,7 @@ export default function AwasthiFarmSettings({ isEmbedded = false, defaultDeviceI
             <span className="w-2 h-2 rounded-full bg-amber-400 animate-pulse" />
             <span>Unsaved Changes</span>
           </div>
-          <span className="text-xs text-slate-600 hidden sm:inline">â€¢</span>
+          <span className="text-xs text-slate-600 hidden sm:inline">•</span>
           <span className="text-[11px] text-slate-400 hidden sm:inline">Auto-rewrite paused</span>
           <div className="flex items-center gap-1.5 ml-1">
             <button

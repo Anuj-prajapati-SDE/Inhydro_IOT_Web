@@ -96,7 +96,7 @@ app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
 // ── Routes ───────────────────────────────────────────────────────────────────
-app.get('/', (req, res) => res.json({ message: 'IOT Project API is running 🚀' }));
+app.get('/', (req, res) => res.json({ message: 'IOT Project API is running ' }));
 
 app.use('/api/auth', authRoutes);
 app.use('/api/devices', deviceRoutes);
@@ -127,7 +127,7 @@ if (process.env.NODE_ENV === 'production') {
 }
 
 // ── Global error handler ─────────────────────────────────────────────────────
-app.use((err, req, res, next) => {
+app.use((err, res, next) => {
   console.error('[Unhandled Error]', err);
   if (res.headersSent) {
     return next(err);
@@ -162,22 +162,22 @@ const connectWithRetry = (uri, attempt = 1) => {
       initWebSocketGateway(server);
 
       server.listen(PORT, () => {
-        console.log(`🚀  Server running on http://localhost:${PORT}`);
-        console.log(`⚡  Real-Time WebSocket Gateway ready on ws://localhost:${PORT}/ws/telemetry`);
+        console.log(`  Server running on http://localhost:${PORT}`);
+        console.log(`  Real-Time WebSocket Gateway ready on ws://localhost:${PORT}/ws/telemetry`);
         // Start the MQTT Subscriber daemon to store real-time telemetry
         startMqttSubscriber();
       });
     })
     .catch(async (err) => {
-      console.error(`❌  MongoDB connection error (Attempt ${attempt}):`, err.message);
+      console.error(` MongoDB connection error (Attempt ${attempt}):`, err.message);
       if (attempt < 3) {
         console.log('Retrying connection in 5 seconds...');
         setTimeout(() => connectWithRetry(uri, attempt + 1), 5000);
       } else if (uri !== 'mongodb://localhost:27017/iot_project') {
-        console.log('⚠️  Atlas connection failed. Falling back to local MongoDB: mongodb://localhost:27017/iot_project');
+        console.log(' Atlas connection failed. Falling back to local MongoDB: mongodb://localhost:27017/iot_project');
         connectWithRetry('mongodb://localhost:27017/iot_project', 1);
       } else {
-        console.error('💥  Could not connect to any MongoDB instance. Exiting...');
+        console.error('  Could not connect to any MongoDB instance. Exiting...');
         process.exit(1);
       }
     });

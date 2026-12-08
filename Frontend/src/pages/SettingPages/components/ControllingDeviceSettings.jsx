@@ -127,7 +127,7 @@ const ControllingDeviceSettings = () => {
 
   const API_BASE = import.meta.env.VITE_API_URL || '';
 
-  // â”€â”€ Device selector state â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+  // ── Device selector state ──────────────────────────────────────────────────
   const [allDevices, setAllDevices] = useState([]);
   const [selectedDeviceId, setSelectedDeviceId] = useState('');
   const [devicesLoading, setDevicesLoading] = useState(true);
@@ -138,7 +138,7 @@ const ControllingDeviceSettings = () => {
   const role = user.role === 'superadmin' ? 'superadmin' : (user.accountType || user.role || 'user');
   const isSuperadmin = role === 'superadmin';
 
-  // â”€â”€ Compute MQTT topics based on selected device â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+  // ── Compute MQTT topics based on selected device ───────────────────────────
   const selectedDevice = allDevices.find((d) => d._id === selectedDeviceId);
   const deviceRoot = selectedDevice ? (selectedDevice.mqttId || selectedDevice._id) : 'device1';
   
@@ -146,7 +146,7 @@ const ControllingDeviceSettings = () => {
   const currentTopic = `inhydro/${deviceRoot}/monitor/setpoints/current`;
   const liveTopic = `inhydro/${deviceRoot}/monitor/telemetry/live`;
 
-  // â”€â”€ Fetch devices â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+  // ── Fetch devices ──────────────────────────────────────────────────────────
   useEffect(() => {
     const fetchDevices = async () => {
       try {
@@ -177,7 +177,7 @@ const ControllingDeviceSettings = () => {
     liveTopicRef.current = liveTopic;
   }, [currentTopic, liveTopic]);
 
-  // â”€â”€ MQTT Connection & Real-Time SSE Fallback â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+  // ── MQTT Connection & Real-Time SSE Fallback ────────────────────────────────
   useEffect(() => {
     const mqttClient = createMqttClient();
 
@@ -251,7 +251,7 @@ const ControllingDeviceSettings = () => {
     };
   }, [deviceRoot, API_BASE]);
 
-  // â”€â”€ Device Change â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+  // ── Device Change ──────────────────────────────────────────────────────────
   useEffect(() => {
     if (!client || !client.connected || !currentTopic) return;
 
@@ -450,7 +450,7 @@ const ControllingDeviceSettings = () => {
               >
                 {allDevices.map((d) => (
                   <option key={d._id} value={d._id}>
-                    {d.name} ({d.status === 'online' ? 'Online' : 'Offline'}) â€” {d.location}
+                    {d.name} ({d.status === 'online' ? 'Online' : 'Offline'}) — {d.location}
                   </option>
                 ))}
               </select>
@@ -554,8 +554,8 @@ const ControllingDeviceSettings = () => {
                 </div>
               </div>
               <div className="grid grid-cols-2 gap-4 md:grid-cols-4">
-                <InputRow data={setpoints} onChange={handleChange} label="EC Minimum (ÂµS/cm)" objKey="EC MIN" />
-                <InputRow data={setpoints} onChange={handleChange} label="EC Maximum (ÂµS/cm)" objKey="EC MAX" />
+                <InputRow data={setpoints} onChange={handleChange} label="EC Minimum (µS/cm)" objKey="EC MIN" />
+                <InputRow data={setpoints} onChange={handleChange} label="EC Maximum (µS/cm)" objKey="EC MAX" />
                 <InputRow data={setpoints} onChange={handleChange} label="pH Low Limit" objKey="PH LOW" />
                 <InputRow data={setpoints} onChange={handleChange} label="pH High Limit" objKey="PH HIGH" />
               </div>
@@ -564,10 +564,10 @@ const ControllingDeviceSettings = () => {
             <div className="rounded-xl border border-slate-700/50 bg-slate-800/30 p-5">
               <h4 className="mb-4 text-sm font-semibold text-green-400">Climate Setpoints</h4>
               <div className="grid grid-cols-2 gap-4 md:grid-cols-6">
-                <InputRow data={setpoints} onChange={handleChange} label="Day Temp Max (Â°C)" objKey="D T Max" />
-                <InputRow data={setpoints} onChange={handleChange} label="Day Temp Min (Â°C)" objKey="DT Min" />
-                <InputRow data={setpoints} onChange={handleChange} label="Night Temp Max (Â°C)" objKey="N T Max" />
-                <InputRow data={setpoints} onChange={handleChange} label="Night Temp Min (Â°C)" objKey="N T Min" />
+                <InputRow data={setpoints} onChange={handleChange} label="Day Temp Max (°C)" objKey="D T Max" />
+                <InputRow data={setpoints} onChange={handleChange} label="Day Temp Min (°C)" objKey="DT Min" />
+                <InputRow data={setpoints} onChange={handleChange} label="Night Temp Max (°C)" objKey="N T Max" />
+                <InputRow data={setpoints} onChange={handleChange} label="Night Temp Min (°C)" objKey="N T Min" />
                 <InputRow data={setpoints} onChange={handleChange} label="Humidity Max (%)" objKey="H Max" />
                 <InputRow data={setpoints} onChange={handleChange} label="Humidity Min (%)" objKey="H Min" />
               </div>
@@ -651,8 +651,8 @@ const ControllingDeviceSettings = () => {
             <div className="grid grid-cols-2 gap-4 md:grid-cols-5">
               <InputRow data={setpoints} onChange={handleChange} label="CO2 Target (PPM)" objKey="CO2 TARGET" />
               <InputRow data={setpoints} onChange={handleChange} label="System PIN / Password" objKey="SYSTEM PASSWORD" type="text" />
-              <InputRow data={setpoints} onChange={handleChange} label="H2O Temp Max (Â°C)" objKey="WATER TEMP MAX" />
-              <InputRow data={setpoints} onChange={handleChange} label="H2O Temp Min (Â°C)" objKey="WATER TEMP MIN" />
+              <InputRow data={setpoints} onChange={handleChange} label="H2O Temp Max (°C)" objKey="WATER TEMP MAX" />
+              <InputRow data={setpoints} onChange={handleChange} label="H2O Temp Min (°C)" objKey="WATER TEMP MIN" />
               {isSuperadmin && <InputRow data={setpoints} onChange={handleChange} label="MQTT Port" objKey="PORT" />}
             </div>
           </div>

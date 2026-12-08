@@ -731,7 +731,7 @@ export default function Rp4iotSettings({ isEmbedded = false, defaultDeviceId = '
 
   return (
     <div className={isEmbedded ? "w-full text-slate-100 space-y-6" : "min-h-screen bg-slate-950 text-slate-100 p-4 md:p-6 pb-24"}>
-      {/* â”€â”€ Top Header & Navigation â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */}
+      {/* ── Top Header & Navigation ────────────────────────────────────────── */}
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-slate-800 pb-5 mb-6">
         <div className="flex items-center gap-3">
           {!isEmbedded && (
@@ -880,7 +880,7 @@ export default function Rp4iotSettings({ isEmbedded = false, defaultDeviceId = '
         </div>
       </div>
 
-      {/* â”€â”€ Status Notification Toast â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */}
+      {/* ── Status Notification Toast ──────────────────────────────────────── */}
       {statusMessage && (
         <div className={`mb-6 p-3 rounded-xl border text-xs flex items-center justify-between shadow-lg transition-all ${
           saveStatus === 'error'
@@ -903,12 +903,12 @@ export default function Rp4iotSettings({ isEmbedded = false, defaultDeviceId = '
             onClick={() => setStatusMessage('')}
             className="text-slate-400 hover:text-white ml-3 text-xs"
           >
-            âœ•
+            ✕
           </button>
         </div>
       )}
 
-      {/* â”€â”€ Tabs Navigation â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */}
+      {/* ── Tabs Navigation ────────────────────────────────────────────────── */}
       <div className="flex overflow-x-auto gap-2 border-b border-slate-800 pb-3 mb-6 no-scrollbar">
         {[
           { id: 'overview', label: 'Live Overview & Controls', icon: Activity },
@@ -936,7 +936,7 @@ export default function Rp4iotSettings({ isEmbedded = false, defaultDeviceId = '
         })}
       </div>
 
-      {/* â”€â”€ TAB 1: LIVE OVERVIEW & CONTROLS â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */}
+      {/* ── TAB 1: LIVE OVERVIEW & CONTROLS ─────────────────────────────────── */}
       {activeTab === 'overview' && (
         <div className="space-y-6">
           {/* Sensory Metrics & Climate Period Banner */}
@@ -951,10 +951,10 @@ export default function Rp4iotSettings({ isEmbedded = false, defaultDeviceId = '
                 <span className="text-3xl font-extrabold text-white">
                   {liveSensors.temp !== null ? `${Number(liveSensors.temp).toFixed(1)}` : '--'}
                 </span>
-                <span className="text-sm font-semibold text-slate-400">Â°C</span>
+                <span className="text-sm font-semibold text-slate-400">°C</span>
               </div>
               <div className="text-[11px] text-slate-500 mt-2 flex items-center justify-between">
-                <span>ACF Thresholds: {climateSetpoints['ACF Temp Min']}Â°C - {climateSetpoints['ACF Temp Max']}Â°C</span>
+                <span>ACF Thresholds: {climateSetpoints['ACF Temp Min']}°C - {climateSetpoints['ACF Temp Max']}°C</span>
                 <span className={liveSensors.temp !== null && liveSensors.temp > climateSetpoints['ACF Temp Max'] ? 'text-amber-400 font-bold' : 'text-slate-400'}>
                   {liveSensors.temp === null ? '--' : liveSensors.temp > climateSetpoints['ACF Temp Max'] ? 'HIGH' : 'NORMAL'}
                 </span>
@@ -1237,7 +1237,7 @@ export default function Rp4iotSettings({ isEmbedded = false, defaultDeviceId = '
         </div>
       )}
 
-      {/* â”€â”€ TAB 2: SEQUENCE & DURATIONS â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */}
+      {/* ── TAB 2: SEQUENCE & DURATIONS ─────────────────────────────────────── */}
       {activeTab === 'process' && (
         <div className="max-w-full bg-slate-900 border border-slate-800 rounded-2xl p-6 shadow-sm space-y-6">
           <div>
@@ -1312,7 +1312,7 @@ export default function Rp4iotSettings({ isEmbedded = false, defaultDeviceId = '
         </div>
       )}
 
-      {/* â”€â”€ TAB 3: AUTOMATED CYCLIC SCHEDULERS â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */}
+      {/* ── TAB 3: AUTOMATED CYCLIC SCHEDULERS ──────────────────────────────── */}
       {activeTab === 'cyclic' && (
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           {/* Cyclic Fertigation */}
@@ -1443,7 +1443,7 @@ export default function Rp4iotSettings({ isEmbedded = false, defaultDeviceId = '
         </div>
       )}
 
-      {/* â”€â”€ TAB 4: CLIMATE AUTOMATION â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */}
+      {/* ── TAB 4: CLIMATE AUTOMATION ───────────────────────────────────────── */}
       {activeTab === 'climate' && (
         <div className="space-y-6">
           {/* Day / Night Definition & Trigger Mode */}
@@ -1673,7 +1673,7 @@ export default function Rp4iotSettings({ isEmbedded = false, defaultDeviceId = '
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-full">
               <div>
                 <label className="block text-xs font-semibold text-slate-300 mb-1">
-                  Temp Min (Â°C) - Fan Turns OFF
+                  Temp Min (°C) - Fan Turns OFF
                 </label>
                 <input
                   type="number"
@@ -1686,7 +1686,7 @@ export default function Rp4iotSettings({ isEmbedded = false, defaultDeviceId = '
               </div>
               <div>
                 <label className="block text-xs font-semibold text-slate-300 mb-1">
-                  Temp Max (Â°C) - Fan Turns ON
+                  Temp Max (°C) - Fan Turns ON
                 </label>
                 <input
                   type="number"

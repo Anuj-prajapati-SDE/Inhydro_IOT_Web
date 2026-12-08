@@ -2,7 +2,7 @@ import { useState, useEffect, useRef } from 'react';
 import { Save, AlertCircle, CheckCircle2, RefreshCw, Zap, Wifi, Radio, ToggleLeft, ToggleRight, Clock, ChevronDown, X, Sprout, Layers } from 'lucide-react';
 import { createMqttClient } from '../../../utils/mqtt';
 
-// â”€â”€â”€ Day picker â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+// ─── Day picker ───────────────────────────────────────────────────────────────
 const DAY_LABELS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
 
 const DayPicker = ({ days, onChange }) => (
@@ -27,7 +27,7 @@ const DayPicker = ({ days, onChange }) => (
   </div>
 );
 
-// â”€â”€â”€ Field input â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+// ─── Field input ──────────────────────────────────────────────────────────────
 const Field = ({ label, value, onChange, type = 'text', placeholder = '' }) => (
   <div className="flex flex-col gap-1">
     <label className="text-[10px] font-semibold uppercase tracking-wider text-slate-500">{label}</label>
@@ -41,7 +41,7 @@ const Field = ({ label, value, onChange, type = 'text', placeholder = '' }) => (
   </div>
 );
 
-// â”€â”€â”€ Mode toggle â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+// ─── Mode toggle ──────────────────────────────────────────────────────────────
 const ModeToggle = ({ mode, onChange }) => (
   <div className="flex gap-2">
     {['auto', 'manual'].map(m => (
@@ -61,7 +61,7 @@ const ModeToggle = ({ mode, onChange }) => (
   </div>
 );
 
-// â”€â”€â”€ Relay card â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+// ─── Relay card ───────────────────────────────────────────────────────────────
 const RELAY_COLORS = { light: '#facc15', motor: '#60a5fa', pump: '#22d3ee' };
 
 const RelayCard = ({ name, relay, onChange }) => {
@@ -112,7 +112,7 @@ const RelayCard = ({ name, relay, onChange }) => {
   );
 };
 
-// â”€â”€â”€ Save Confirmation Modal â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+// ─── Save Confirmation Modal ──────────────────────────────────────────────────
 const SaveModal = ({ onConfirm, onCancel, status }) => (
   <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm">
     <div className="w-full max-w-md rounded-2xl border border-slate-700 bg-slate-900 p-6 shadow-2xl">
@@ -153,7 +153,7 @@ const SaveModal = ({ onConfirm, onCancel, status }) => (
           className="flex items-center gap-2 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-500 px-5 py-2 text-sm font-semibold text-white shadow-lg shadow-emerald-500/20 disabled:opacity-50 transition-all"
         >
           {status === 'saving'
-            ? <><RefreshCw className="h-4 w-4 animate-spin" /> Savingâ€¦</>
+            ? <><RefreshCw className="h-4 w-4 animate-spin" /> Saving…</>
             : <><Save className="h-4 w-4" /> Confirm & Push</>}
         </button>
       </div>
@@ -161,7 +161,7 @@ const SaveModal = ({ onConfirm, onCancel, status }) => (
   </div>
 );
 
-// â”€â”€â”€ Success Toast â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+// ─── Success Toast ────────────────────────────────────────────────────────────
 const SuccessToast = ({ onClose }) => (
   <div className="fixed bottom-6 right-6 z-50 flex items-center gap-3 rounded-xl border border-emerald-500/30 bg-emerald-500/10 px-5 py-3 shadow-xl backdrop-blur-sm animate-in slide-in-from-bottom-4">
     <CheckCircle2 className="h-5 w-5 text-emerald-400" />
@@ -172,7 +172,7 @@ const SuccessToast = ({ onClose }) => (
   </div>
 );
 
-// â”€â”€â”€ Default config â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+// ─── Default config ───────────────────────────────────────────────────────────
 const DEFAULT_CONFIG = {
   crop_name: 'Hydroponic Crop',
   setup_name: 'Lighting & Irrigation Setup',
@@ -196,7 +196,7 @@ const DEFAULT_CONFIG = {
   },
 };
 
-// â”€â”€â”€ Main component â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+// ─── Main component ───────────────────────────────────────────────────────────
 const LightMotorPumpSettings = () => {
   const [devices, setDevices] = useState([]);
   const [deviceRoot, setDeviceRoot] = useState('');
@@ -218,7 +218,7 @@ const LightMotorPumpSettings = () => {
     || user.accountType === 'admin' || user.accountType === 'superadmin';
   const API_BASE = import.meta.env.VITE_API_URL || '';
 
-  // Dirty check â€” any unsaved changes?
+  // Dirty check — any unsaved changes?
   const isDirty = JSON.stringify(config) !== JSON.stringify(savedConfig);
 
   // Close dropdown on outside click
@@ -232,7 +232,7 @@ const LightMotorPumpSettings = () => {
     return () => document.removeEventListener('mousedown', handler);
   }, []);
 
-  // â”€â”€ Fetch devices â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+  // ── Fetch devices ────────────────────────────────────────────────────────────
   useEffect(() => {
     const fetchDevices = async () => {
       try {
@@ -259,7 +259,7 @@ const LightMotorPumpSettings = () => {
 
   const selectedDevice = devices.find(d => (d.mqttId || d._id) === deviceRoot);
 
-  // â”€â”€ DB Pre-fill & MQTT connection â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+  // ── DB Pre-fill & MQTT connection ──────────────────────────────────────────
   useEffect(() => {
     if (!deviceRoot) return;
 
@@ -342,12 +342,12 @@ const LightMotorPumpSettings = () => {
   const updateTop = (key, val) => setConfig(prev => ({ ...prev, [key]: val }));
   const updateRelay = (name, data) => setConfig(prev => ({ ...prev, relays: { ...prev.relays, [name]: data } }));
 
-  // â”€â”€ Open save modal â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+  // ── Open save modal ───────────────────────────────────────────────────────────
   const handleSaveClick = () => {
     setShowSaveModal(true);
   };
 
-  // â”€â”€ Confirm save â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+  // ── Confirm save ─────────────────────────────────────────────────────────────
   const handleConfirmSave = async () => {
     setStatus('saving');
 
@@ -412,7 +412,7 @@ const LightMotorPumpSettings = () => {
     }
   };
 
-  // â”€â”€ Status map â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+  // ── Status map ────────────────────────────────────────────────────────────────
   const statusMap = {
     connected: selectedDevice?.status === 'online' ? (
       <span className="flex items-center gap-1.5 text-xs font-semibold text-emerald-400">
@@ -433,7 +433,7 @@ const LightMotorPumpSettings = () => {
     error: <span className="flex items-center gap-1.5 text-xs font-semibold text-red-400"><AlertCircle className="h-4 w-4" /> Connection Error</span>,
   };
 
-  // â”€â”€ Loading / empty states â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+  // ── Loading / empty states ────────────────────────────────────────────────────
   if (loading) {
     return (
       <div className="flex h-64 items-center justify-center rounded-2xl border border-slate-700 bg-slate-800/20">
@@ -454,7 +454,7 @@ const LightMotorPumpSettings = () => {
 
   return (
     <>
-      {/* â”€â”€ Save Confirmation Modal â”€â”€ */}
+      {/* ── Save Confirmation Modal ── */}
       {showSaveModal && (
         <SaveModal
           status={status}
@@ -463,16 +463,16 @@ const LightMotorPumpSettings = () => {
         />
       )}
 
-      {/* â”€â”€ Success Toast â”€â”€ */}
+      {/* ── Success Toast ── */}
       {showSuccessToast && (
         <SuccessToast onClose={() => setShowSuccessToast(false)} />
       )}
 
       <div className="space-y-6">
-        {/* â”€â”€ Header â”€â”€ */}
+        {/* ── Header ── */}
         <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
           <div>
-            <h3 className="text-base font-semibold text-white">Light Â· Motor Â· Pump Settings</h3>
+            <h3 className="text-base font-semibold text-white">Light · Motor · Pump Settings</h3>
             <p className="text-sm text-slate-400 mt-1">Configure relay automation and device provisioning</p>
           </div>
           <div className="flex flex-wrap items-center gap-4">
@@ -526,7 +526,7 @@ const LightMotorPumpSettings = () => {
           </div>
         </div>
 
-        {/* â”€â”€ MQTT topic info â”€â”€ */}
+        {/* ── MQTT topic info ── */}
         <div className="rounded-lg border border-slate-700/40 bg-slate-900/40 px-4 py-2 text-[11px] text-slate-500 space-y-0.5">
           <p>
             <span className="text-slate-600">MQTT Topic (push): </span>
@@ -538,12 +538,12 @@ const LightMotorPumpSettings = () => {
           </p>
           {!selectedDevice?.mqttId && (
             <p className="text-yellow-500 font-semibold">
-              âš ï¸ Device has no mqttId set in DB â€” using DB _id as topic root. Ensure device_id in config.json matches: <span className="font-mono">{deviceRoot}</span>
+              ⚠️ Device has no mqttId set in DB — using DB _id as topic root. Ensure device_id in config.json matches: <span className="font-mono">{deviceRoot}</span>
             </p>
           )}
         </div>
 
-        {/* â”€â”€ Active Crop & Setup Profile â”€â”€ */}
+        {/* ── Active Crop & Setup Profile ── */}
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 rounded-xl border border-slate-700/50 bg-slate-800/30 p-4">
           <div className="flex items-center gap-3">
             <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-emerald-500/10 border border-emerald-500/20 text-emerald-400">
@@ -564,17 +564,17 @@ const LightMotorPumpSettings = () => {
           </div>
         </div>
 
-        {/* â”€â”€ Relay Cards â”€â”€ */}
+        {/* ── Relay Cards ── */}
         <div className="space-y-4">
           <RelayCard name="light" relay={config.relays.light} onChange={d => updateRelay('light', d)} />
           <RelayCard name="motor" relay={config.relays.motor} onChange={d => updateRelay('motor', d)} />
           <RelayCard name="pump" relay={config.relays.pump} onChange={d => updateRelay('pump', d)} />
         </div>
 
-        {/* â”€â”€ Admin provisioning panel (visible to all admins) â”€â”€ */}
+        {/* ── Admin provisioning panel (visible to all admins) ── */}
         {isAdmin && (
           <div className="space-y-4">
-            {/* Network â€” superadmin only */}
+            {/* Network — superadmin only */}
             {isSuperadmin && (
               <div className="rounded-xl border border-slate-700/50 bg-slate-800/30 p-5">
                 <h4 className="mb-4 flex items-center gap-2 text-sm font-semibold text-yellow-400">
@@ -589,7 +589,7 @@ const LightMotorPumpSettings = () => {
               </div>
             )}
 
-            {/* MQTT / ThingSpeak â€” visible to all admins */}
+            {/* MQTT / ThingSpeak — visible to all admins */}
             <div className="rounded-xl border border-slate-700/50 bg-slate-800/30 p-5">
               <h4 className="mb-4 flex items-center gap-2 text-sm font-semibold text-blue-400">
                 <Radio className="h-4 w-4 animate-pulse" /> MQTT / ThingSpeak Cloud Configuration
@@ -612,7 +612,7 @@ const LightMotorPumpSettings = () => {
           </div>
         )}
 
-        {/* â”€â”€ Save button â”€â”€ */}
+        {/* ── Save button ── */}
         <div className="pt-2 flex items-center gap-4">
           <button
             onClick={handleSaveClick}

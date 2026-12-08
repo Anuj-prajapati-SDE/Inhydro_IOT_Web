@@ -779,7 +779,7 @@ export default function BanarasSettings({ isEmbedded = false, defaultDeviceId = 
   const ecDisplay = liveSensors.ec !== null ? `${Number(liveSensors.ec).toFixed(3)} mS/cm` : '-- mS/cm';
   const tdsDisplay = liveSensors.tds !== null ? `${Math.round(Number(liveSensors.tds))} TDS` : 'Offline';
   const phDisplay = liveSensors.ph !== null ? `${Number(liveSensors.ph).toFixed(2)}` : '--';
-  const roomTempDisplay = liveSensors.temp !== null ? `${Number(liveSensors.temp).toFixed(1)} Â°C` : '-- Â°C';
+  const roomTempDisplay = liveSensors.temp !== null ? `${Number(liveSensors.temp).toFixed(1)} °C` : '-- °C';
   const roomHumiDisplay = liveSensors.humi !== null ? `${Number(liveSensors.humi).toFixed(1)} %` : '-- %';
 
   const foggerActive = climateState.fogger_active ?? Boolean(relays.ch_9);
@@ -841,7 +841,7 @@ export default function BanarasSettings({ isEmbedded = false, defaultDeviceId = 
 
               <p className="text-xs text-slate-400 mt-1">
                 16-CH Fertigation (EC/pH), Cyclic Timers &amp; Climate Automation (Fogger, ACF, Pads, Sprinkler)
-                {lastSeen && <span className="hidden sm:inline"> â€¢ Active {new Date(lastSeen).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' })}</span>}
+                {lastSeen && <span className="hidden sm:inline"> • Active {new Date(lastSeen).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' })}</span>}
               </p>
             </div>
           </div>
@@ -938,7 +938,7 @@ export default function BanarasSettings({ isEmbedded = false, defaultDeviceId = 
         ))}
       </div>
 
-      {/* â”€â”€ TAB 1: OVERVIEW & 16-CH RELAY OVERRIDE MATRIX â”€â”€ */}
+      {/* ── TAB 1: OVERVIEW & 16-CH RELAY OVERRIDE MATRIX ── */}
       {activeTab === 'overview' && (
         <div className="space-y-5">
           {/* 4 Live Sensor Cards */}
@@ -950,7 +950,7 @@ export default function BanarasSettings({ isEmbedded = false, defaultDeviceId = 
               </div>
               <div className="text-2xl font-semibold text-white tracking-tight">{ecDisplay}</div>
               <div className="flex items-center justify-between mt-1.5 text-[11px]">
-                <span className="text-slate-400">Target: {Number(activeRecipe.ec_min).toFixed(2)} â€“ {Number(activeRecipe.ec_max).toFixed(2)}</span>
+                <span className="text-slate-400">Target: {Number(activeRecipe.ec_min).toFixed(2)} – {Number(activeRecipe.ec_max).toFixed(2)}</span>
                 <span className={liveSensors.sensor_online ? 'text-emerald-400 font-mono' : 'text-slate-500 font-mono'}>{tdsDisplay}</span>
               </div>
             </div>
@@ -962,7 +962,7 @@ export default function BanarasSettings({ isEmbedded = false, defaultDeviceId = 
               </div>
               <div className="text-2xl font-semibold text-white tracking-tight">{phDisplay}</div>
               <div className="flex items-center justify-between mt-1.5 text-[11px]">
-                <span className="text-slate-400">Target: {Number(activeRecipe.ph_min).toFixed(2)} â€“ {Number(activeRecipe.ph_max).toFixed(2)}</span>
+                <span className="text-slate-400">Target: {Number(activeRecipe.ph_min).toFixed(2)} – {Number(activeRecipe.ph_max).toFixed(2)}</span>
                 <span className={liveSensors.sensor_online ? 'text-emerald-400' : 'text-rose-400'}>
                   {liveSensors.sensor_online ? 'Probe OK' : 'Offline'}
                 </span>
@@ -976,7 +976,7 @@ export default function BanarasSettings({ isEmbedded = false, defaultDeviceId = 
               </div>
               <div className="text-2xl font-semibold text-white tracking-tight">{roomTempDisplay}</div>
               <div className="flex items-center justify-between mt-1.5 text-[11px]">
-                <span className="text-slate-400">ACF: {climateSetpoints['ACF Temp Min']} â€“ {climateSetpoints['ACF Temp Max']} Â°C</span>
+                <span className="text-slate-400">ACF: {climateSetpoints['ACF Temp Min']} – {climateSetpoints['ACF Temp Max']} °C</span>
                 <span className={liveSensors.climate_online ? 'text-emerald-400' : 'text-rose-400'}>
                   {liveSensors.climate_online ? 'MD02 OK' : 'Offline'}
                 </span>
@@ -990,7 +990,7 @@ export default function BanarasSettings({ isEmbedded = false, defaultDeviceId = 
               </div>
               <div className="text-2xl font-semibold text-white tracking-tight">{roomHumiDisplay}</div>
               <div className="flex items-center justify-between mt-1.5 text-[11px]">
-                <span className="text-slate-400">Day: {climateSetpoints['HUMI D_Min']} â€“ {climateSetpoints['HUMI D_Max']} %</span>
+                <span className="text-slate-400">Day: {climateSetpoints['HUMI D_Min']} – {climateSetpoints['HUMI D_Max']} %</span>
                 <span className="text-cyan-400 font-mono">{climateSetpoints.fogger_trigger_mode || 'BOTH'}</span>
               </div>
             </div>
@@ -1094,7 +1094,7 @@ export default function BanarasSettings({ isEmbedded = false, defaultDeviceId = 
 
                 <div className="p-2.5 rounded-lg bg-slate-950/40 border border-slate-800/80">
                   <div className="flex items-center justify-between">
-                    <span className="text-xs font-medium text-slate-300 flex items-center gap-2"><Fan className="w-4 h-4 text-emerald-400" /> ACF &amp; Pads (Ch 10â€“12)</span>
+                    <span className="text-xs font-medium text-slate-300 flex items-center gap-2"><Fan className="w-4 h-4 text-emerald-400" /> ACF &amp; Pads (Ch 10–12)</span>
                     <span className={`px-2 py-0.5 rounded text-[10px] font-semibold ${acfActive ? 'bg-emerald-500/15 text-emerald-400' : 'bg-slate-800 text-slate-500'}`}>
                       {acfActive ? 'ON' : 'OFF'}
                     </span>
@@ -1118,7 +1118,7 @@ export default function BanarasSettings({ isEmbedded = false, defaultDeviceId = 
               <div>
                 <h3 className="text-sm font-semibold text-white">16-Channel Relay Status &amp; Touch Override</h3>
                 <p className="text-xs text-slate-400">
-                  Ch 1â€“8: Fertigation/Irrigation â€¢ Ch 9â€“13: Climate &amp; Sprinkler â€¢ Ch 14â€“16: Spare (Ch 5 &amp; Ch 6 are interlocked; Ch 7 auto-follows)
+                  Ch 1–8: Fertigation/Irrigation • Ch 9–13: Climate &amp; Sprinkler • Ch 14–16: Spare (Ch 5 &amp; Ch 6 are interlocked; Ch 7 auto-follows)
                 </p>
               </div>
             </div>
@@ -1166,7 +1166,7 @@ export default function BanarasSettings({ isEmbedded = false, defaultDeviceId = 
         </div>
       )}
 
-      {/* â”€â”€ TAB 2: FERTIGATION & CROP RECIPES â”€â”€ */}
+      {/* ── TAB 2: FERTIGATION & CROP RECIPES ── */}
       {activeTab === 'fertigation' && (
         <div className="space-y-5">
           {/* Active Crop Selector & Recipe Editor */}
@@ -1358,7 +1358,7 @@ export default function BanarasSettings({ isEmbedded = false, defaultDeviceId = 
         </div>
       )}
 
-      {/* â”€â”€ TAB 3: CYCLIC TIMERS (MIX MOTOR, IRRIGATION, TANK FILLING) â”€â”€ */}
+      {/* ── TAB 3: CYCLIC TIMERS (MIX MOTOR, IRRIGATION, TANK FILLING) ── */}
       {activeTab === 'irrigation' && (
         <div className="space-y-4">
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
@@ -1366,7 +1366,7 @@ export default function BanarasSettings({ isEmbedded = false, defaultDeviceId = 
               {
                 key: 'dosing_motor',
                 title: 'Timer 1: Fertigation Motor',
-                subtitle: 'Ch 4 â€¢ Tank Mixing / Recirc Pump M1',
+                subtitle: 'Ch 4 • Tank Mixing / Recirc Pump M1',
                 startCmd: 'start_dosing_motor',
                 stopCmd: 'stop_dosing_motor',
                 icon: Activity,
@@ -1375,7 +1375,7 @@ export default function BanarasSettings({ isEmbedded = false, defaultDeviceId = 
               {
                 key: 'irrigation',
                 title: 'Timer 2: Irrigation',
-                subtitle: 'Ch 5 â€¢ Valve 2 (Auto-runs Main Pump Ch 7)',
+                subtitle: 'Ch 5 • Valve 2 (Auto-runs Main Pump Ch 7)',
                 startCmd: 'start_irrigation',
                 stopCmd: 'stop_irrigation',
                 icon: Droplets,
@@ -1384,7 +1384,7 @@ export default function BanarasSettings({ isEmbedded = false, defaultDeviceId = 
               {
                 key: 'tank_filling',
                 title: 'Timer 3: Tank Filling',
-                subtitle: 'Ch 6 â€¢ Valve 1 (Auto-runs Main Pump Ch 7)',
+                subtitle: 'Ch 6 • Valve 1 (Auto-runs Main Pump Ch 7)',
                 startCmd: 'start_tank_filling',
                 stopCmd: 'stop_tank_filling',
                 icon: Layers,
@@ -1514,7 +1514,7 @@ export default function BanarasSettings({ isEmbedded = false, defaultDeviceId = 
         </div>
       )}
 
-      {/* â”€â”€ TAB 4: CLIMATE & SPRINKLER AUTOMATION â”€â”€ */}
+      {/* ── TAB 4: CLIMATE & SPRINKLER AUTOMATION ── */}
       {activeTab === 'climate' && (
         <div className="space-y-4">
           {/* Fogger 3-Way Trigger Mode & Override */}
@@ -1620,14 +1620,14 @@ export default function BanarasSettings({ isEmbedded = false, defaultDeviceId = 
                 <div className="flex items-center gap-2">
                   <Fan className="w-4 h-4 text-emerald-400" />
                   <div>
-                    <h3 className="text-sm font-semibold text-white">ACF Fan &amp; Cooling Pads (Ch 10â€“12)</h3>
+                    <h3 className="text-sm font-semibold text-white">ACF Fan &amp; Cooling Pads (Ch 10–12)</h3>
                     <p className="text-[11px] text-slate-400">{climateState.acf_status}</p>
                   </div>
                 </div>
               </div>
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label className="text-xs font-medium text-slate-400 block mb-1">Temp Min (Â°C - OFF)</label>
+                  <label className="text-xs font-medium text-slate-400 block mb-1">Temp Min (°C - OFF)</label>
                   <input
                     type="number"
                     step="0.5"
@@ -1637,7 +1637,7 @@ export default function BanarasSettings({ isEmbedded = false, defaultDeviceId = 
                   />
                 </div>
                 <div>
-                  <label className="text-xs font-medium text-slate-400 block mb-1">Temp Max (Â°C - ON)</label>
+                  <label className="text-xs font-medium text-slate-400 block mb-1">Temp Max (°C - ON)</label>
                   <input
                     type="number"
                     step="0.5"
@@ -1725,7 +1725,7 @@ export default function BanarasSettings({ isEmbedded = false, defaultDeviceId = 
         </div>
       )}
 
-      {/* â”€â”€ TAB 5: SENSOR & MODBUS PORT SETTINGS â”€â”€ */}
+      {/* ── TAB 5: SENSOR & MODBUS PORT SETTINGS ── */}
       {activeTab === 'hardware' && (
         <div className="bg-slate-900/50 border border-slate-800/80 rounded-xl p-5 space-y-5">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-800/80 pb-3">

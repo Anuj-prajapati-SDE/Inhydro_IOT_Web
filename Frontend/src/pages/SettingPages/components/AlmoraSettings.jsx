@@ -305,7 +305,7 @@ const AlmoraSettings = () => {
               <div className="flex items-center gap-2 rounded-xl bg-gradient-to-br from-green-500/10 to-transparent px-3 py-1.5 ring-1 ring-inset ring-green-500/20">
                 <div className="h-1.5 w-1.5 animate-pulse rounded-full bg-green-400 shadow-green-500/50 shadow-[0_0_8px_rgba(34,197,94,0.5)]"></div>
                 <span className="text-[10px] uppercase tracking-wider text-slate-500 font-bold">EC</span>
-                <span className="text-sm font-black text-white">{liveData.ec || liveData.EC || 0}<span className="text-[10px] text-green-400 ml-0.5">ÂµS/cm</span></span>
+                <span className="text-sm font-black text-white">{liveData.ec || liveData.EC || 0}<span className="text-[10px] text-green-400 ml-0.5">µS/cm</span></span>
               </div>
 
               <div className="flex items-center gap-2 rounded-xl bg-gradient-to-br from-purple-500/10 to-transparent px-3 py-1.5 ring-1 ring-inset ring-purple-500/20">
@@ -429,8 +429,8 @@ const AlmoraSettings = () => {
             </div>
           </div>
           <div className="grid grid-cols-2 gap-4 md:grid-cols-4">
-            <InputRow data={setpoints} onChange={handleChange} label="EC Minimum (ÂµS/cm)" objKey="EC MIN" />
-            <InputRow data={setpoints} onChange={handleChange} label="EC Maximum (ÂµS/cm)" objKey="EC MAX" />
+            <InputRow data={setpoints} onChange={handleChange} label="EC Minimum (µS/cm)" objKey="EC MIN" />
+            <InputRow data={setpoints} onChange={handleChange} label="EC Maximum (µS/cm)" objKey="EC MAX" />
             <InputRow data={setpoints} onChange={handleChange} label="pH Low Limit" objKey="PH LOW" />
             <InputRow data={setpoints} onChange={handleChange} label="pH High Limit" objKey="PH HIGH" />
           </div>

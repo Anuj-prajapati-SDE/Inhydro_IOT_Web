@@ -306,7 +306,7 @@ const Almora2Settings = () => {
                 <div className="flex items-center gap-2 rounded-xl bg-gradient-to-br from-orange-500/10 to-transparent px-3 py-1.5 ring-1 ring-inset ring-orange-500/20">
                   <div className="h-1.5 w-1.5 animate-pulse rounded-full bg-orange-400 shadow-orange-500/50 shadow-[0_0_8px_rgba(251,146,60,0.5)]"></div>
                   <span className="text-[10px] uppercase tracking-wider text-slate-500 font-bold">Temp</span>
-                  <span className="text-sm font-black text-white">{liveData.temp ?? liveData.temperature ?? 0}<span className="text-[10px] text-orange-400 ml-0.5">Â°C</span></span>
+                  <span className="text-sm font-black text-white">{liveData.temp ?? liveData.temperature ?? 0}<span className="text-[10px] text-orange-400 ml-0.5">°C</span></span>
                 </div>
               )}
 
@@ -440,8 +440,8 @@ const Almora2Settings = () => {
             </div>
           </div>
           <div className="grid grid-cols-2 gap-4 md:grid-cols-4">
-            <InputRow data={setpoints} onChange={handleChange} label="T Minimum (Â°C)" objKey="T MIN" />
-            <InputRow data={setpoints} onChange={handleChange} label="T Maximum (Â°C)" objKey="T MAX" />
+            <InputRow data={setpoints} onChange={handleChange} label="T Minimum (°C)" objKey="T MIN" />
+            <InputRow data={setpoints} onChange={handleChange} label="T Maximum (°C)" objKey="T MAX" />
             <InputRow data={setpoints} onChange={handleChange} label="H Minimum (%)" objKey="H MIN" />
             <InputRow data={setpoints} onChange={handleChange} label="H Maximum (%)" objKey="H MAX" />
           </div>

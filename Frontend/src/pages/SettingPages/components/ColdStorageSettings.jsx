@@ -1529,7 +1529,7 @@ const ColdStorageSettings = () => {
 
   return (
     <div className="max-w-7xl mx-auto space-y-5 pb-16 text-slate-100 font-sans px-2 sm:px-4">
-      {/* â”€â”€ 1. CLEAN TOP HEADER & CONTROLS â”€â”€ */}
+      {/* ── 1. CLEAN TOP HEADER & CONTROLS ── */}
       <div className="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-4 p-4 sm:p-5 rounded-2xl bg-slate-900/80 border border-slate-800/80 backdrop-blur-sm shadow-lg shadow-black/20">
         <div className="flex items-center gap-3.5">
           <div className="h-10 w-10 rounded-xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center text-emerald-400 shrink-0">
@@ -1643,7 +1643,7 @@ const ColdStorageSettings = () => {
         </div>
       </div>
 
-      {/* â”€â”€ Offline Retained Notice Banner â”€â”€ */}
+      {/* ── Offline Retained Notice Banner ── */}
       {!isMachineOnline && (
         <div className="flex items-center gap-2.5 p-3 rounded-xl bg-amber-500/10 border border-amber-500/30 text-amber-300 text-xs font-medium animate-in fade-in">
           <AlertTriangle className="h-4 w-4 shrink-0 text-amber-400" />
@@ -1653,7 +1653,7 @@ const ColdStorageSettings = () => {
         </div>
       )}
 
-      {/* â”€â”€ 2. COMPACT NOTIFICATION BAR â”€â”€ */}
+      {/* ── 2. COMPACT NOTIFICATION BAR ── */}
       {statusMsg && (
         <div className="flex items-center gap-2 p-3 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-xs font-medium animate-in fade-in shadow-sm">
           <CheckCircle2 className="h-4 w-4 shrink-0" />
@@ -1673,7 +1673,7 @@ const ColdStorageSettings = () => {
         </div>
       )}
 
-      {/* â”€â”€ 3. ELEGANT ROOM SELECTOR PILLS (S1 - S7) â”€â”€ */}
+      {/* ── 3. ELEGANT ROOM SELECTOR PILLS (S1 - S7) ── */}
       <div className="flex items-center gap-2.5 overflow-x-auto pb-2 scrollbar-thin scrollbar-thumb-slate-800">
         {SENSOR_KEYS.map((sKey) => {
           const isSelected = activeRoom === sKey;
@@ -1697,7 +1697,7 @@ const ColdStorageSettings = () => {
         })}
       </div>
 
-      {/* â”€â”€ 4. MAIN WORKSPACE WITH VIEW TABS â”€â”€ */}
+      {/* ── 4. MAIN WORKSPACE WITH VIEW TABS ── */}
       <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3 border-b border-slate-800/80 pb-3">
         <div className="flex flex-wrap items-center gap-3">
           <div className="flex items-center gap-2">
@@ -1760,10 +1760,10 @@ const ColdStorageSettings = () => {
         </div>
       </div>
 
-      {/* â”€â”€ VIEW 1: SCHEDULE & SETPOINTS (PRIMARY VIEW - FULL WIDTH VERTICAL COLUMN) â”€â”€ */}
+      {/* ── VIEW 1: SCHEDULE & SETPOINTS (PRIMARY VIEW - FULL WIDTH VERTICAL COLUMN) ── */}
       {activeTab === 'control' && (
         <div className="space-y-6">
-          {/* â”€â”€ 2. FULL-WIDTH STAGE & SCHEDULE PROFILE CARD â”€â”€ */}
+          {/* ── 2. FULL-WIDTH STAGE & SCHEDULE PROFILE CARD ── */}
           <div className="rounded-2xl bg-slate-900/80 backdrop-blur-sm border border-slate-800 shadow-lg shadow-black/20 p-5 sm:p-6 space-y-4">
             {/* Header: Stage Selector, No. of Stages & Program Controls */}
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3.5 pb-4 border-b border-slate-800/80">
@@ -1834,7 +1834,7 @@ const ColdStorageSettings = () => {
 
                 <div className="text-[11px] text-slate-400 font-mono flex items-center justify-between pt-1">
                   <span>Cycle Range:</span>
-                  <span className="text-slate-300 font-semibold">Stage 1 â†’ Stage {activeStagesCount}</span>
+                  <span className="text-slate-300 font-semibold">Stage 1 → Stage {activeStagesCount}</span>
                 </div>
               </div>
 
@@ -2012,7 +2012,7 @@ const ColdStorageSettings = () => {
                     className="w-1/2 bg-transparent text-white text-center text-xs font-bold outline-none placeholder:text-slate-600"
                     placeholder="06:00 AM"
                   />
-                  <span className="text-slate-500 font-bold">â†’</span>
+                  <span className="text-slate-500 font-bold">→</span>
                   <input
                     type="text"
                     value={currentStage.photoperiod_off || '08:00 PM'}
@@ -2029,11 +2029,11 @@ const ColdStorageSettings = () => {
           {slotWarnings.length > 0 && (
             <div className="p-3.5 rounded-xl bg-amber-500/10 border border-amber-500/30 text-amber-300 text-xs flex items-center gap-2.5 shadow-sm">
               <AlertTriangle className="h-4 w-4 shrink-0 text-amber-400 animate-pulse" />
-              <span className="font-medium">Slot Overlap Detected: {slotWarnings.join(' â€¢ ')}</span>
+              <span className="font-medium">Slot Overlap Detected: {slotWarnings.join(' • ')}</span>
             </div>
           )}
 
-          {/* â”€â”€ 3. FULL-WIDTH DIURNAL TIME SLOTS TABLE â”€â”€ */}
+          {/* ── 3. FULL-WIDTH DIURNAL TIME SLOTS TABLE ── */}
           <div className="rounded-2xl border border-slate-800 bg-slate-900/80 backdrop-blur-sm overflow-hidden shadow-lg shadow-black/20">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between p-4 sm:p-5 border-b border-slate-800 bg-slate-900/95 gap-3">
               <div className="flex items-center gap-3">
@@ -2084,7 +2084,7 @@ const ColdStorageSettings = () => {
                           <span className="inline-flex items-center gap-1.5 bg-slate-950/90 border border-slate-800 px-2 py-1 rounded-lg text-emerald-300 text-xs">
                             <Clock className="h-3.5 w-3.5 text-slate-500 shrink-0" />
                             <span>{formatTime12h(slot.start)}</span>
-                            <span className="text-slate-500">â†’</span>
+                            <span className="text-slate-500">→</span>
                             <span>{formatTime12h(slot.stop)}</span>
                           </span>
                         </td>
@@ -2094,10 +2094,10 @@ const ColdStorageSettings = () => {
                         <td className="py-2.5 px-3 sm:px-4">
                           <div className="flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-2">
                             <span className="font-bold text-amber-300 bg-amber-500/10 border border-amber-500/20 px-2 py-0.5 rounded text-xs font-mono w-fit">
-                              {safeFixed(slot.t_set, 1)}Â°C
+                              {safeFixed(slot.t_set, 1)}°C
                             </span>
                             <span className="text-[10px] text-slate-400 font-mono">
-                              [{safeFixed(slot.t_min, 1)} - {safeFixed(slot.t_max, 1)}Â°C]
+                              [{safeFixed(slot.t_min, 1)} - {safeFixed(slot.t_max, 1)}°C]
                             </span>
                           </div>
                         </td>
@@ -2140,7 +2140,7 @@ const ColdStorageSettings = () => {
         </div>
       )}
 
-      {/* â”€â”€ VIEW 2: APPLIANCES STATE â”€â”€ */}
+      {/* ── VIEW 2: APPLIANCES STATE ── */}
       {activeTab === 'relays' && (
         <div className="p-4 sm:p-5 rounded-2xl bg-slate-900/80 backdrop-blur-sm border border-slate-800 shadow-lg shadow-black/20 space-y-4">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-3 border-b border-slate-800 text-xs gap-2">
@@ -2285,7 +2285,7 @@ const ColdStorageSettings = () => {
         </div>
       )}
 
-      {/* â”€â”€ MODAL: EDIT TIME SLOT â”€â”€ */}
+      {/* ── MODAL: EDIT TIME SLOT ── */}
       {showSlotModal && slotForm && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-black/70 backdrop-blur-sm animate-in fade-in">
           <div className="w-full max-w-lg rounded-2xl bg-slate-900 border border-slate-700/80 shadow-2xl p-5 sm:p-6 space-y-4 text-xs max-h-[90vh] overflow-y-auto">
@@ -2332,7 +2332,7 @@ const ColdStorageSettings = () => {
 
               <div className="p-3.5 rounded-xl bg-slate-950 border border-slate-800 space-y-2">
                 <span className="text-xs font-bold text-amber-400 flex items-center gap-1.5">
-                  <Thermometer className="h-3.5 w-3.5" /> Temperature Targets (Â°C)
+                  <Thermometer className="h-3.5 w-3.5" /> Temperature Targets (°C)
                 </span>
                 <div className="grid grid-cols-3 gap-2.5 font-mono">
                   <div>
@@ -2425,7 +2425,7 @@ const ColdStorageSettings = () => {
         </div>
       )}
 
-      {/* â”€â”€ MODAL: SYSTEM CONFIG & ALARMS â”€â”€ */}
+      {/* ── MODAL: SYSTEM CONFIG & ALARMS ── */}
       {showConfigModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-black/75 backdrop-blur-sm animate-in fade-in">
           <div className="w-full max-w-lg rounded-2xl bg-slate-900 border border-slate-700/80 shadow-2xl p-5 sm:p-6 space-y-5 text-xs max-h-[90vh] overflow-y-auto">
@@ -2556,7 +2556,7 @@ const ColdStorageSettings = () => {
                 </div>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <div>
-                    <label className="text-slate-400 block mb-1 text-[11px]">Temp Deviation Limit (Â± Â°C)</label>
+                    <label className="text-slate-400 block mb-1 text-[11px]">Temp Deviation Limit (± °C)</label>
                     <input
                       type="number"
                       step="0.5"
@@ -2569,7 +2569,7 @@ const ColdStorageSettings = () => {
                   </div>
 
                   <div>
-                    <label className="text-slate-400 block mb-1 text-[11px]">Humidity Deviation Limit (Â± %)</label>
+                    <label className="text-slate-400 block mb-1 text-[11px]">Humidity Deviation Limit (± %)</label>
                     <input
                       type="number"
                       step="0.5"
@@ -2605,7 +2605,7 @@ const ColdStorageSettings = () => {
         </div>
       )}
 
-      {/* â”€â”€ MODAL: RENAME ROOM â”€â”€ */}
+      {/* ── MODAL: RENAME ROOM ── */}
       {showRenameModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-black/70 backdrop-blur-sm animate-in fade-in">
           <div className="w-full max-w-sm rounded-2xl bg-slate-900 border border-slate-700/80 shadow-2xl p-5 space-y-3.5 text-xs">
@@ -2648,7 +2648,7 @@ const ColdStorageSettings = () => {
         </div>
       )}
 
-      {/* â”€â”€ MODAL: SAVE PROGRAM â”€â”€ */}
+      {/* ── MODAL: SAVE PROGRAM ── */}
       {showSaveProgramModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-black/75 backdrop-blur-sm animate-in fade-in">
           <div className="w-full max-w-md rounded-2xl bg-slate-900 border border-slate-700/80 shadow-2xl p-5 sm:p-6 space-y-4 text-slate-100">
@@ -2704,7 +2704,7 @@ const ColdStorageSettings = () => {
         </div>
       )}
 
-      {/* â”€â”€ MODAL: PRESET PROGRAMS (DEVICE MEMORY) â”€â”€ */}
+      {/* ── MODAL: PRESET PROGRAMS (DEVICE MEMORY) ── */}
       {showPresetModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-black/70 backdrop-blur-sm animate-in fade-in">
           <div className="w-full max-w-lg rounded-2xl bg-slate-900 border border-slate-700/80 shadow-2xl p-5 sm:p-6 space-y-4 text-xs max-h-[90vh] overflow-y-auto">
@@ -2802,7 +2802,7 @@ const ColdStorageSettings = () => {
         </div>
       )}
 
-      {/* â”€â”€ MODAL: CONFIRM REMOTE RESTART / EXIT â”€â”€ */}
+      {/* ── MODAL: CONFIRM REMOTE RESTART / EXIT ── */}
       {confirmModal.open && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-sm animate-in fade-in">
           <div className="w-full max-w-md rounded-2xl bg-slate-900 border border-slate-700/80 shadow-2xl p-5 sm:p-6 space-y-4 text-slate-100">

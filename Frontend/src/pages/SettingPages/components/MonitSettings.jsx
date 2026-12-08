@@ -733,7 +733,7 @@ const MonitSettings = () => {
         </div>
       )}
 
-      {/* â”€â”€ 1. CLEAN TOP HEADER & CONTROLS â”€â”€ */}
+      {/* ── 1. CLEAN TOP HEADER & CONTROLS ── */}
       <div className="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-4 p-4 sm:p-5 rounded-2xl bg-slate-900/80 border border-slate-800/80 backdrop-blur-sm shadow-lg shadow-black/20">
         <div className="flex items-center gap-3.5">
           <div className="h-10 w-10 rounded-xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center text-emerald-400 shrink-0">
@@ -874,7 +874,7 @@ const MonitSettings = () => {
         </div>
       </div>
 
-      {/* â”€â”€ Offline Retained Notice Banner â”€â”€ */}
+      {/* ── Offline Retained Notice Banner ── */}
       {!isMachineOnline && (
         <div className="flex items-center gap-2.5 p-3 rounded-xl bg-amber-500/10 border border-amber-500/30 text-amber-300 text-xs font-medium animate-in fade-in">
           <AlertTriangle className="h-4 w-4 shrink-0 text-amber-400" />
@@ -884,7 +884,7 @@ const MonitSettings = () => {
         </div>
       )}
 
-      {/* â”€â”€ 2. VIEW MODE TABS SWITCHER â”€â”€ */}
+      {/* ── 2. VIEW MODE TABS SWITCHER ── */}
       <div className="flex items-center justify-between border-b border-slate-800/80 pb-3">
         <div className="flex items-center gap-1 bg-slate-900 p-1 rounded-xl border border-slate-800 text-xs w-full sm:w-auto">
           <button
@@ -904,7 +904,7 @@ const MonitSettings = () => {
         </div>
       </div>
 
-      {/* â”€â”€ SECTION 1: SYSTEM SETPOINTS CONFIGURATION â”€â”€ */}
+      {/* ── SECTION 1: SYSTEM SETPOINTS CONFIGURATION ── */}
       {viewMode === 'setpoints' && (
         <div className="space-y-6 animate-in fade-in duration-200">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
@@ -1160,7 +1160,7 @@ const MonitSettings = () => {
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
                   <div className="flex flex-col gap-1.5 p-3 rounded-xl bg-slate-950/70 border border-slate-800/90">
-                    <label className="text-[11px] font-bold text-slate-400 uppercase tracking-wider">TEMP MIN (Â°C)</label>
+                    <label className="text-[11px] font-bold text-slate-400 uppercase tracking-wider">TEMP MIN (°C)</label>
                     <input
                       type="number"
                       step="0.1"
@@ -1171,7 +1171,7 @@ const MonitSettings = () => {
                   </div>
 
                   <div className="flex flex-col gap-1.5 p-3 rounded-xl bg-slate-950/70 border border-slate-800/90">
-                    <label className="text-[11px] font-bold text-slate-400 uppercase tracking-wider">TEMP MED (Stage 1 Fan Â°C)</label>
+                    <label className="text-[11px] font-bold text-slate-400 uppercase tracking-wider">TEMP MED (Stage 1 Fan °C)</label>
                     <input
                       type="number"
                       step="0.1"
@@ -1182,7 +1182,7 @@ const MonitSettings = () => {
                   </div>
 
                   <div className="flex flex-col gap-1.5 p-3 rounded-xl bg-slate-950/70 border border-slate-800/90">
-                    <label className="text-[11px] font-bold text-slate-400 uppercase tracking-wider">TEMP MAX (Stage 2 Fan & Pad Â°C)</label>
+                    <label className="text-[11px] font-bold text-slate-400 uppercase tracking-wider">TEMP MAX (Stage 2 Fan & Pad °C)</label>
                     <input
                       type="number"
                       step="0.1"
@@ -1193,7 +1193,7 @@ const MonitSettings = () => {
                   </div>
 
                   <div className="flex flex-col gap-1.5 p-3 rounded-xl bg-slate-950/70 border border-slate-800/90">
-                    <label className="text-[11px] font-bold text-slate-400 uppercase tracking-wider">TEMP Hysteresis (Â°C)</label>
+                    <label className="text-[11px] font-bold text-slate-400 uppercase tracking-wider">TEMP Hysteresis (°C)</label>
                     <input
                       type="number"
                       step="0.1"
@@ -1306,7 +1306,7 @@ const MonitSettings = () => {
             </div>
           </div>
 
-          {/* â”€â”€ EQUIPMENT CYCLIC TIMERS CONFIGURATION (ALL 6 TIMERS) â”€â”€ */}
+          {/* ── EQUIPMENT CYCLIC TIMERS CONFIGURATION (ALL 6 TIMERS) ── */}
           <div className="rounded-2xl bg-slate-900/80 backdrop-blur-sm border border-slate-800 shadow-lg shadow-black/20 p-5 sm:p-6 space-y-4">
             <div className="flex items-center justify-between border-b border-slate-800/80 pb-3">
               <div className="flex items-center gap-2 text-sm font-bold text-white">
@@ -1410,7 +1410,7 @@ const MonitSettings = () => {
         </div>
       )}
 
-      {/* â”€â”€ SECTION 2: DEVICE CONTROLLER & LIVE MONITOR DASHBOARD â”€â”€ */}
+      {/* ── SECTION 2: DEVICE CONTROLLER & LIVE MONITOR DASHBOARD ── */}
       {viewMode === 'monitoring' && (
         <div className="space-y-6 animate-in fade-in duration-200">
           {/* Top Live Sensor Metrics Banner */}
@@ -1467,7 +1467,7 @@ const MonitSettings = () => {
                 <span className={`text-xl sm:text-2xl font-black font-mono ${isMachineOnline && liveData?.room_temp != null && Number(liveData.room_temp) > 0 ? 'text-emerald-400' : 'text-slate-500'}`}>
                   {isMachineOnline && liveData?.room_temp != null && Number(liveData.room_temp) > 0 ? Number(liveData.room_temp).toFixed(1) : '--'}
                 </span>
-                <span className="text-[11px] text-slate-400 ml-1">Â°C</span>
+                <span className="text-[11px] text-slate-400 ml-1">°C</span>
               </div>
             </div>
 

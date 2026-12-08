@@ -747,10 +747,10 @@ export default function ReetikaSettings({ isEmbedded = false, defaultDeviceId = 
 
   // Display getters
   const roomTempDisplay = (liveSensors.temp != null && !isNaN(liveSensors.temp))
-    ? `${Number(liveSensors.temp).toFixed(1)} Â°C`
+    ? `${Number(liveSensors.temp).toFixed(1)} °C`
     : (telemetry?.sensor_data?.temp != null && !isNaN(telemetry.sensor_data.temp)
-      ? `${Number(telemetry.sensor_data.temp).toFixed(1)} Â°C`
-      : '-- Â°C');
+      ? `${Number(telemetry.sensor_data.temp).toFixed(1)} °C`
+      : '-- °C');
 
   const roomHumiDisplay = (liveSensors.humi != null && !isNaN(liveSensors.humi))
     ? `${Number(liveSensors.humi).toFixed(1)} %`
@@ -834,7 +834,7 @@ export default function ReetikaSettings({ isEmbedded = false, defaultDeviceId = 
 
               <p className="text-xs text-slate-400 mt-1">
                 Displaying {assignedChannelsCount} assigned channels 
-                {lastSeen && <span className="hidden sm:inline"> â€¢ Active {new Date(lastSeen).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' })}</span>}
+                {lastSeen && <span className="hidden sm:inline"> • Active {new Date(lastSeen).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' })}</span>}
               </p>
             </div>
           </div>
@@ -933,7 +933,7 @@ export default function ReetikaSettings({ isEmbedded = false, defaultDeviceId = 
         ))}
       </div>
 
-      {/* â”€â”€ TAB 1: OVERVIEW & RELAY MATRIX â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */}
+      {/* ── TAB 1: OVERVIEW & RELAY MATRIX ─────────────────────────────────── */}
       {activeTab === 'overview' && (
         <div className="space-y-5">
           {/* Live Sensor Cards (4 Metrics) */}
@@ -946,7 +946,7 @@ export default function ReetikaSettings({ isEmbedded = false, defaultDeviceId = 
               <div className="text-2xl sm:text-3xl font-semibold text-white tracking-tight">{roomTempDisplay}</div>
               <p className="text-[11px] text-slate-400 mt-1.5 flex items-center gap-1">
                 <span className="text-slate-500">Target:</span>
-                <span>{climateSetpoints['ACF Temp Min']} â€“ {climateSetpoints['ACF Temp Max']} Â°C</span>
+                <span>{climateSetpoints['ACF Temp Min']} – {climateSetpoints['ACF Temp Max']} °C</span>
               </p>
             </div>
 
@@ -958,7 +958,7 @@ export default function ReetikaSettings({ isEmbedded = false, defaultDeviceId = 
               <div className="text-2xl sm:text-3xl font-semibold text-white tracking-tight">{roomHumiDisplay}</div>
               <p className="text-[11px] text-slate-400 mt-1.5 flex items-center gap-1">
                 <span className="text-slate-500">Day Target:</span>
-                <span>{climateSetpoints['HUMI D_Min']} â€“ {climateSetpoints['HUMI D_Max']} %</span>
+                <span>{climateSetpoints['HUMI D_Min']} – {climateSetpoints['HUMI D_Max']} %</span>
               </p>
             </div>
 
@@ -970,7 +970,7 @@ export default function ReetikaSettings({ isEmbedded = false, defaultDeviceId = 
               <div className="text-2xl sm:text-3xl font-semibold text-white tracking-tight">{ecDisplay}</div>
               <p className="text-[11px] text-slate-400 mt-1.5 flex items-center gap-1">
                 <span className="text-slate-500">Target:</span>
-                <span>{systemConfig.target_ec} Â± {systemConfig.ec_tolerance} mS/cm</span>
+                <span>{systemConfig.target_ec} ± {systemConfig.ec_tolerance} mS/cm</span>
               </p>
             </div>
 
@@ -982,7 +982,7 @@ export default function ReetikaSettings({ isEmbedded = false, defaultDeviceId = 
               <div className="text-2xl sm:text-3xl font-semibold text-white tracking-tight">{phDisplay}</div>
               <p className="text-[11px] text-slate-400 mt-1.5 flex items-center gap-1">
                 <span className="text-slate-500">Target:</span>
-                <span>{systemConfig.target_ph} Â± {systemConfig.ph_tolerance}</span>
+                <span>{systemConfig.target_ph} ± {systemConfig.ph_tolerance}</span>
               </p>
             </div>
           </div>
@@ -1216,7 +1216,7 @@ export default function ReetikaSettings({ isEmbedded = false, defaultDeviceId = 
         </div>
       )}
 
-      {/* â”€â”€ TAB 2: MANUAL CONTROLS & OVERRIDES â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */}
+      {/* ── TAB 2: MANUAL CONTROLS & OVERRIDES ────────────────────────────── */}
       {activeTab === 'controls' && (
         <div className="space-y-5">
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
@@ -1229,7 +1229,7 @@ export default function ReetikaSettings({ isEmbedded = false, defaultDeviceId = 
                   </div>
                   <div>
                     <h3 className="text-sm font-semibold text-white">Fogger Misting</h3>
-                    <p className="text-[11px] text-slate-400">Ch 11 â€¢ High pressure mist</p>
+                    <p className="text-[11px] text-slate-400">Ch 11 • High pressure mist</p>
                   </div>
                 </div>
                 <span className={`px-2 py-0.5 rounded text-[11px] font-semibold ${
@@ -1272,7 +1272,7 @@ export default function ReetikaSettings({ isEmbedded = false, defaultDeviceId = 
                   </div>
                   <div>
                     <h3 className="text-sm font-semibold text-white">ACF Fan</h3>
-                    <p className="text-[11px] text-slate-400">Ch 12 â€¢ Air circulation</p>
+                    <p className="text-[11px] text-slate-400">Ch 12 • Air circulation</p>
                   </div>
                 </div>
                 <span className={`px-2 py-0.5 rounded text-[11px] font-semibold ${
@@ -1315,7 +1315,7 @@ export default function ReetikaSettings({ isEmbedded = false, defaultDeviceId = 
                   </div>
                   <div>
                     <h3 className="text-sm font-semibold text-white">Overhead Sprinkler</h3>
-                    <p className="text-[11px] text-slate-400">Ch 15 â€¢ Roof cooling</p>
+                    <p className="text-[11px] text-slate-400">Ch 15 • Roof cooling</p>
                   </div>
                 </div>
                 <span className={`px-2 py-0.5 rounded text-[11px] font-semibold ${
@@ -1359,7 +1359,7 @@ export default function ReetikaSettings({ isEmbedded = false, defaultDeviceId = 
                   <Sprout className="w-4 h-4 text-teal-400" />
                   <div>
                     <h3 className="text-sm font-semibold text-white">Zone Valves (ZV-1 to ZV-4)</h3>
-                    <p className="text-xs text-slate-400">Direct solenoid valve manual overrides (Ch 7 â€“ Ch 10)</p>
+                    <p className="text-xs text-slate-400">Direct solenoid valve manual overrides (Ch 7 – Ch 10)</p>
                   </div>
                 </div>
               </div>
@@ -1412,7 +1412,7 @@ export default function ReetikaSettings({ isEmbedded = false, defaultDeviceId = 
                   <Zap className="w-4 h-4 text-amber-400" />
                   <div>
                     <h3 className="text-sm font-semibold text-white">
-                      Pumps & Venturis (Ch 1â€“6{assignedChannelsCount >= 16 ? ', 16' : ''})
+                      Pumps & Venturis (Ch 1–6{assignedChannelsCount >= 16 ? ', 16' : ''})
                     </h3>
                     <p className="text-xs text-slate-400">Manual delivery pumps & nutrient dosing valves</p>
                   </div>
@@ -1466,7 +1466,7 @@ export default function ReetikaSettings({ isEmbedded = false, defaultDeviceId = 
         </div>
       )}
 
-      {/* â”€â”€ TAB 3: DOSING & FERTIGATION SETTINGS â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */}
+      {/* ── TAB 3: DOSING & FERTIGATION SETTINGS ───────────────────────────── */}
       {activeTab === 'dosing' && (
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           <div className="bg-slate-900/50 border border-slate-800/80 rounded-xl p-5 space-y-4">
@@ -1486,7 +1486,7 @@ export default function ReetikaSettings({ isEmbedded = false, defaultDeviceId = 
                 />
               </div>
               <div>
-                <label className="text-xs font-medium text-slate-400 block mb-1.5">EC Tolerance (Â±)</label>
+                <label className="text-xs font-medium text-slate-400 block mb-1.5">EC Tolerance (±)</label>
                 <input
                   type="number"
                   step="0.05"
@@ -1506,7 +1506,7 @@ export default function ReetikaSettings({ isEmbedded = false, defaultDeviceId = 
                 />
               </div>
               <div>
-                <label className="text-xs font-medium text-slate-400 block mb-1.5">pH Tolerance (Â±)</label>
+                <label className="text-xs font-medium text-slate-400 block mb-1.5">pH Tolerance (±)</label>
                 <input
                   type="number"
                   step="0.05"
@@ -1615,7 +1615,7 @@ export default function ReetikaSettings({ isEmbedded = false, defaultDeviceId = 
         </div>
       )}
 
-      {/* â”€â”€ TAB 4: CYCLIC TIMERS â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */}
+      {/* ── TAB 4: CYCLIC TIMERS ───────────────────────────────────────────── */}
       {activeTab === 'cyclic' && (
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
           {/* Fertigation */}
@@ -1860,7 +1860,7 @@ export default function ReetikaSettings({ isEmbedded = false, defaultDeviceId = 
         </div>
       )}
 
-      {/* â”€â”€ TAB 5: CLIMATE SETPOINTS & AUTOMATION â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */}
+      {/* ── TAB 5: CLIMATE SETPOINTS & AUTOMATION ──────────────────────────── */}
       {activeTab === 'climate' && (
         <div className="space-y-4">
           <div className="bg-slate-900/50 border border-slate-800/80 rounded-xl p-5">
@@ -2003,7 +2003,7 @@ export default function ReetikaSettings({ isEmbedded = false, defaultDeviceId = 
             </div>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
               <div>
-                <label className="text-xs font-medium text-slate-400 block mb-1.5">Temp Min (Â°C - Turn Fan OFF)</label>
+                <label className="text-xs font-medium text-slate-400 block mb-1.5">Temp Min (°C - Turn Fan OFF)</label>
                 <input
                   type="number"
                   step="0.5"
@@ -2013,7 +2013,7 @@ export default function ReetikaSettings({ isEmbedded = false, defaultDeviceId = 
                 />
               </div>
               <div>
-                <label className="text-xs font-medium text-slate-400 block mb-1.5">Temp Max (Â°C - Turn Fan ON)</label>
+                <label className="text-xs font-medium text-slate-400 block mb-1.5">Temp Max (°C - Turn Fan ON)</label>
                 <input
                   type="number"
                   step="0.5"
@@ -2027,7 +2027,7 @@ export default function ReetikaSettings({ isEmbedded = false, defaultDeviceId = 
         </div>
       )}
 
-      {/* â”€â”€ TAB 6: SERIAL & MODBUS HARDWARE â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */}
+      {/* ── TAB 6: SERIAL & MODBUS HARDWARE ────────────────────────────────── */}
       {activeTab === 'hardware' && (
         <div className="bg-slate-900/50 border border-slate-800/80 rounded-xl p-5 space-y-5">
           <div className="border-b border-slate-800/80 pb-3">
@@ -2193,7 +2193,7 @@ export default function ReetikaSettings({ isEmbedded = false, defaultDeviceId = 
             <span className="w-2 h-2 rounded-full bg-amber-400 animate-pulse" />
             <span>Unsaved Changes</span>
           </div>
-          <span className="text-xs text-slate-600 hidden sm:inline">â€¢</span>
+          <span className="text-xs text-slate-600 hidden sm:inline">•</span>
           <span className="text-[11px] text-slate-400 hidden sm:inline">Auto-rewrite paused</span>
           <div className="flex items-center gap-1.5 ml-1">
             <button

@@ -53,7 +53,7 @@ const DeviceSettings = () => {
   const [liveData, setLiveData] = useState(null);
   const API_BASE = import.meta.env.VITE_API_URL || '';
 
-  // â”€â”€ Device selector state â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+  // ── Device selector state ──────────────────────────────────────────────────
   const [allDevices, setAllDevices] = useState([]);
   const [selectedDeviceId, setSelectedDeviceId] = useState('');
   const [devicesLoading, setDevicesLoading] = useState(true);
@@ -64,7 +64,7 @@ const DeviceSettings = () => {
   const role = user.role === 'superadmin' ? 'superadmin' : (user.accountType || user.role || 'user');
   const isSuperadmin = role === 'superadmin';
 
-  // â”€â”€ Compute MQTT topics based on selected device â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+  // ── Compute MQTT topics based on selected device ───────────────────────────
   // We prioritize the user-defined mqttId, falling back to the DB _id
   const selectedDevice = allDevices.find((d) => d._id === selectedDeviceId);
   const deviceRoot = selectedDevice ? (selectedDevice.mqttId || selectedDevice._id) : 'device1';
@@ -73,7 +73,7 @@ const DeviceSettings = () => {
   const currentTopic = `inhydro/${deviceRoot}/setpoints/current`;
   const liveTopic = `inhydro/${deviceRoot}/telemetry/live`;
 
-  // â”€â”€ Step 1: Fetch devices from backend â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+  // ── Step 1: Fetch devices from backend ─────────────────────────────────────
   useEffect(() => {
     const fetchDevices = async () => {
       try {
@@ -102,7 +102,7 @@ const DeviceSettings = () => {
     fetchDevices();
   }, [token]);
 
-  // â”€â”€ Keep a ref of the current topic so the message handler is never stale â”€â”€â”€
+  // ── Keep a ref of the current topic so the message handler is never stale ───
   const currentTopicRef = useRef(currentTopic);
   const liveTopicRef = useRef(liveTopic);
   useEffect(() => {
@@ -110,7 +110,7 @@ const DeviceSettings = () => {
     liveTopicRef.current = liveTopic;
   }, [currentTopic, liveTopic]);
 
-  // â”€â”€ Step 2: Connect to MQTT once on mount â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+  // ── Step 2: Connect to MQTT once on mount ──────────────────────────────────
   useEffect(() => {
     const mqttClient = createMqttClient();
 
@@ -167,7 +167,7 @@ const DeviceSettings = () => {
     };
   }, []); // Connect once on mount
 
-  // â”€â”€ Step 3: When device changes, resubscribe to correct topic â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+  // ── Step 3: When device changes, resubscribe to correct topic ──────────────
   useEffect(() => {
     if (!client || !client.connected || !currentTopic) return;
 
@@ -310,7 +310,7 @@ const DeviceSettings = () => {
     );
   }
 
-  // â”€â”€ Handle device change â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+  // ── Handle device change ───────────────────────────────────────────────────
   const handleDeviceChange = (newId) => {
     setSelectedDeviceId(newId);
   };
@@ -332,7 +332,7 @@ const DeviceSettings = () => {
               <div className="flex items-center gap-2 rounded-xl bg-gradient-to-br from-orange-500/10 to-transparent px-3 py-1.5 ring-1 ring-inset ring-orange-500/20">
                 <div className="h-1.5 w-1.5 animate-pulse rounded-full bg-orange-400 shadow-[0_0_8px_rgba(249,115,22,0.5)]"></div>
                 <span className="text-[10px] uppercase tracking-wider text-slate-500 font-bold">Temp</span>
-                <span className="text-sm font-black text-white">{liveData.temp ?? 0}<span className="text-[10px] text-orange-400 ml-0.5">Â°C</span></span>
+                <span className="text-sm font-black text-white">{liveData.temp ?? 0}<span className="text-[10px] text-orange-400 ml-0.5">°C</span></span>
               </div>
 
               <div className="flex items-center gap-2 rounded-xl bg-gradient-to-br from-blue-500/10 to-transparent px-3 py-1.5 ring-1 ring-inset ring-blue-500/20">
@@ -344,7 +344,7 @@ const DeviceSettings = () => {
               <div className="flex items-center gap-2 rounded-xl bg-gradient-to-br from-green-500/10 to-transparent px-3 py-1.5 ring-1 ring-inset ring-green-500/20">
                 <div className="h-1.5 w-1.5 animate-pulse rounded-full bg-green-400 shadow-[0_0_8px_rgba(34,197,94,0.5)]"></div>
                 <span className="text-[10px] uppercase tracking-wider text-slate-500 font-bold">EC</span>
-                <span className="text-sm font-black text-white">{liveData.ec || liveData.EC || 0}<span className="text-[10px] text-green-400 ml-0.5">ÂµS/cm</span></span>
+                <span className="text-sm font-black text-white">{liveData.ec || liveData.EC || 0}<span className="text-[10px] text-green-400 ml-0.5">µS/cm</span></span>
               </div>
 
               <div className="flex items-center gap-2 rounded-xl bg-gradient-to-br from-purple-500/10 to-transparent px-3 py-1.5 ring-1 ring-inset ring-purple-500/20">
@@ -374,7 +374,7 @@ const DeviceSettings = () => {
                 >
                   {allDevices.map((d) => (
                     <option key={d._id} value={d._id}>
-                      {d.name} ({d.status === 'online' ? 'Online' : 'Offline'}) â€” {d.location}
+                      {d.name} ({d.status === 'online' ? 'Online' : 'Offline'}) — {d.location}
                     </option>
                   ))}
                 </select>
@@ -435,8 +435,8 @@ const DeviceSettings = () => {
             </div>
           </div>
           <div className="grid grid-cols-2 gap-4 md:grid-cols-4">
-            <InputRow data={setpoints} onChange={handleChange} label="EC Minimum (ÂµS/cm)" objKey="EC MIN" />
-            <InputRow data={setpoints} onChange={handleChange} label="EC Maximum (ÂµS/cm)" objKey="EC MAX" />
+            <InputRow data={setpoints} onChange={handleChange} label="EC Minimum (µS/cm)" objKey="EC MIN" />
+            <InputRow data={setpoints} onChange={handleChange} label="EC Maximum (µS/cm)" objKey="EC MAX" />
             <InputRow data={setpoints} onChange={handleChange} label="pH Low Limit" objKey="PH LOW" />
             <InputRow data={setpoints} onChange={handleChange} label="pH High Limit" objKey="PH HIGH" />
           </div>
