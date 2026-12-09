@@ -54,7 +54,7 @@ const Sidebar = ({ collapsed, isMobile = false, isOpen = true, onItemClick, user
       }`}
     >
       {/* Logo */}
-      <div className="flex h-16 items-center justify-between px-4">
+      <div className="flex h-22 items-center justify-between px-4">
         <div className="flex items-center justify-center gap-2.5 overflow-hidden w-100" style={{
           marginTop: '2.5rem',
           padding: '30px',

@@ -31,3 +31,11 @@ Thumbs.db
 *.pdf
 *.bin
 *.txt
+
+# Keep essential web app config and manifest files tracked
+!Frontend/package.json
+!Frontend/package-lock.json
+!Frontend/public/manifest.json
+!Frontend/public/robots.txt
+!Backend/package.json
+!Backend/package-lock.json

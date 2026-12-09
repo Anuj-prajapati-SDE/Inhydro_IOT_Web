@@ -525,24 +525,6 @@ const LightMotorPumpSettings = () => {
             </div>
           </div>
         </div>
-
-        {/* ── MQTT topic info ── */}
-        <div className="rounded-lg border border-slate-700/40 bg-slate-900/40 px-4 py-2 text-[11px] text-slate-500 space-y-0.5">
-          <p>
-            <span className="text-slate-600">MQTT Topic (push): </span>
-            <span className="font-mono text-green-600">inhydro/{deviceRoot}/config/update</span>
-          </p>
-          <p>
-            <span className="text-slate-600">MQTT Topic (listen): </span>
-            <span className="font-mono text-blue-600">inhydro/{deviceRoot}/config/current</span>
-          </p>
-          {!selectedDevice?.mqttId && (
-            <p className="text-yellow-500 font-semibold">
-              ⚠️ Device has no mqttId set in DB — using DB _id as topic root. Ensure device_id in config.json matches: <span className="font-mono">{deviceRoot}</span>
-            </p>
-          )}
-        </div>
-
         {/* ── Active Crop & Setup Profile ── */}
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 rounded-xl border border-slate-700/50 bg-slate-800/30 p-4">
           <div className="flex items-center gap-3">
@@ -588,27 +570,6 @@ const LightMotorPumpSettings = () => {
                 </div>
               </div>
             )}
-
-            {/* MQTT / ThingSpeak — visible to all admins */}
-            <div className="rounded-xl border border-slate-700/50 bg-slate-800/30 p-5">
-              <h4 className="mb-4 flex items-center gap-2 text-sm font-semibold text-blue-400">
-                <Radio className="h-4 w-4 animate-pulse" /> MQTT / ThingSpeak Cloud Configuration
-              </h4>
-              <div className="grid grid-cols-2 gap-4 md:grid-cols-3 lg:grid-cols-4">
-                <Field label="MQTT Broker" value={config.mqtt_broker} onChange={v => updateTop('mqtt_broker', v)} />
-                <Field label="MQTT Client ID" value={config.mqtt_client_id} onChange={v => updateTop('mqtt_client_id', v)} placeholder="auto" />
-                <Field label="MQTT Username" value={config.mqtt_user} onChange={v => updateTop('mqtt_user', v)} />
-                <Field label="MQTT Password" value={config.mqtt_pass} onChange={v => updateTop('mqtt_pass', v)} type="password" />
-                <Field label="TS Channel ID" value={config.ts_channel_id} onChange={v => updateTop('ts_channel_id', v)} />
-                <Field label="TS Write API Key" value={config.ts_write_key} onChange={v => updateTop('ts_write_key', v)} />
-                <Field label="TS Read API Key" value={config.ts_read_key} onChange={v => updateTop('ts_read_key', v)} />
-                <Field label="CMD Topic (opt)" value={config.mqtt_cmd_topic} onChange={v => updateTop('mqtt_cmd_topic', v)} placeholder="auto from channel" />
-                <Field label="Status Topic (opt)" value={config.mqtt_status_topic} onChange={v => updateTop('mqtt_status_topic', v)} placeholder="auto from channel" />
-              </div>
-              <p className="mt-3 text-[11px] text-slate-500">
-                Leave CMD/Status Topics blank to auto-derive from Channel ID. Changes trigger a ThingSpeak reconnect on device.
-              </p>
-            </div>
           </div>
         )}
 

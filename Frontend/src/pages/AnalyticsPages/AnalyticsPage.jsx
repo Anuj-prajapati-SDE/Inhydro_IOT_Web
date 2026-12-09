@@ -1,11 +1,10 @@
 import { useState, useEffect, useMemo, useCallback } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
-  Download, Calendar, RefreshCw, WifiOff, BarChart3, TrendingUp, TrendingDown,
-  Activity, Cpu, Thermometer, Droplets, Layers, Eye, CheckCircle2,
-  SlidersHorizontal, ChevronRight, FileSpreadsheet, Sparkles, Wind, ArrowUpRight,
-  Target, Clock, Sun, Moon, Zap, AlertTriangle, FileDown, ChevronDown, Check,
-  FolderDown, FileText, Leaf
+  Download, Calendar, RefreshCw, WifiOff, BarChart3, TrendingDown,
+  Activity, Cpu, Thermometer, Droplets, Layers, Eye, 
+  SlidersHorizontal, FileSpreadsheet, Sparkles, Wind, ArrowUpRight,
+  Target, Clock, Sun, FileDown, ChevronDown, FileText, Leaf
 } from 'lucide-react';
 import {
   LineChart, Line, AreaChart, Area, XAxis, YAxis, CartesianGrid,
