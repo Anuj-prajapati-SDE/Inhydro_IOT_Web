@@ -7,7 +7,7 @@ import {
   Target, Clock, Sun, FileDown, ChevronDown, FileText, Leaf
 } from 'lucide-react';
 import {
-  LineChart, Line, AreaChart, Area, XAxis, YAxis, CartesianGrid,
+  LineChart, Line, XAxis, YAxis, CartesianGrid,
   Tooltip, ResponsiveContainer, Legend
 } from 'recharts';
 import LiveChart from '../../components/LiveChart';
@@ -24,7 +24,7 @@ const getDateRange = (filter, customStartDate = null, customEndDate = null, dura
       start = new Date(now.getFullYear(), now.getMonth(), now.getDate(), 0, 0, 0, 0);
       break;
     }
-    case 'yesterday': {
+    case 'yesterday': {   
       start = new Date(now.getFullYear(), now.getMonth(), now.getDate() - 1, 0, 0, 0, 0);
       end = new Date(now.getFullYear(), now.getMonth(), now.getDate() - 1, 23, 59, 59, 999);
       break;
